@@ -2,6 +2,8 @@
 package com.sena.adso.crm.controller;
 
 import com.sena.adso.crm.dto.VentaDTO;
+import com.sena.adso.crm.dto.ConsultaHistorialDTO;
+import com.sena.adso.crm.dto.HistorialCompraDTO;
 import com.sena.adso.crm.entidades.Venta;
 import com.sena.adso.crm.servicio.VentaServicio;
 
@@ -40,6 +42,19 @@ public class VentaControlador {
             @PathVariable Integer idCliente) {
         return ventaServicio.listarVentasPorCliente(idCliente);
     }
+
+    
+    // Consultar historial de compras mediante documento y correo
+    @PostMapping("/historial")
+    public ResponseEntity<List<HistorialCompraDTO>> consultarHistorial(
+            @RequestBody ConsultaHistorialDTO consulta) {
+
+        List<HistorialCompraDTO> historial =
+                ventaServicio.consultarHistorialCompras(consulta);
+
+        return ResponseEntity.ok(historial);
+    }
+
 
     // Registrar una venta completa
     @PostMapping

@@ -66,7 +66,7 @@ public class ProductoServicio {
         return productoRepository.save(producto);
     }
 
-    // Actualizar producto
+    // Actualizar producto completo
     public Producto actualizarProducto(Integer id, Producto producto) {
 
         Producto existente = buscarProducto(id);
@@ -101,6 +101,27 @@ public class ProductoServicio {
         if (producto.getEstado() != null) {
             existente.setEstado(producto.getEstado());
         }
+
+        return productoRepository.save(existente);
+    }
+
+    // Actualizar únicamente el stock
+    public Producto actualizarStock(Integer id, Integer nuevoStock) {
+
+        Producto existente = buscarProducto(id);
+
+        if (existente == null) {
+            return null;
+        }
+
+        if (nuevoStock == null || nuevoStock < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "El stock no puede ser negativo"
+            );
+        }
+
+        existente.setStock(nuevoStock);
 
         return productoRepository.save(existente);
     }

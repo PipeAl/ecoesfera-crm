@@ -1,0 +1,292 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 232, 137, 0.15), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(15, 90, 55, 0.18), transparent 40%),
+        #071410;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 18px;
+}
+
+.contenedor-confirmacion {
+    width: 100%;
+    max-width: 700px;
+}
+
+.tarjeta-confirmacion {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(17, 48, 34, 0.97),
+        rgba(8, 27, 19, 0.98)
+    );
+    border: 1px solid rgba(0, 232, 137, 0.22);
+    border-radius: 28px;
+    padding: 45px 38px;
+    text-align: center;
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        0 0 45px rgba(0, 232, 137, 0.07);
+    backdrop-filter: blur(18px);
+}
+
+.tarjeta-confirmacion::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00e889,
+        transparent
+    );
+}
+
+.icono-exito {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: #071410;
+    background: linear-gradient(135deg, #42ffad, #00c979);
+    box-shadow:
+        0 0 25px rgba(0, 232, 137, 0.35),
+        0 0 65px rgba(0, 232, 137, 0.12);
+}
+
+.etiqueta {
+    color: #00e889;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: clamp(27px, 5vw, 38px);
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.mensaje {
+    color: #b8c9c0;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.estado-pago {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(0, 232, 137, 0.09);
+    border: 1px solid rgba(0, 232, 137, 0.22);
+    color: #42ffad;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 32px;
+}
+
+.punto-verde {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #00e889;
+    box-shadow: 0 0 10px #00e889;
+}
+
+.datos-compra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.dato {
+    padding: 22px 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.dato:hover {
+    border-color: rgba(0, 232, 137, 0.35);
+    background: rgba(0, 232, 137, 0.045);
+}
+
+.dato span {
+    display: block;
+    color: #91a69a;
+    font-size: 12px;
+    margin-bottom: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dato strong {
+    color: #42ffad;
+    font-size: 22px;
+}
+
+.separador {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 232, 137, 0.3),
+        transparent
+    );
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.detalle-productos {
+    text-align: left;
+    color: #c4d2ca;
+    line-height: 1.8;
+}
+
+/* TARJETAS DE PRODUCTOS */
+
+.producto-confirmado {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 22px;
+    margin-bottom: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 232, 137, 0.07),
+        rgba(255, 255, 255, 0.025)
+    );
+    border: 1px solid rgba(0, 232, 137, 0.17);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.producto-confirmado:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 232, 137, 0.42);
+    box-shadow: 0 10px 25px rgba(0, 232, 137, 0.06);
+}
+
+.nombre-producto {
+    color: #42ffad;
+    font-size: 17px;
+    font-weight: 700;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.dato-producto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.dato-producto span {
+    color: #91a69a;
+}
+
+.dato-producto strong {
+    color: #ffffff;
+    text-align: right;
+    font-size: 15px;
+}
+
+.acciones {
+    margin-top: 32px;
+}
+
+.btn-tienda {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #42ffad, #00d982);
+    color: #071410;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 232, 137, 0.15);
+}
+
+.btn-tienda:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 232, 137, 0.28);
+    background: #64ffba;
+}
+
+.nota {
+    margin-top: 26px;
+    color: #71877a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 550px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .tarjeta-confirmacion {
+        padding: 35px 20px;
+        border-radius: 22px;
+    }
+
+    .icono-exito {
+        width: 76px;
+        height: 76px;
+        font-size: 40px;
+    }
+
+    .datos-compra {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-confirmado {
+        padding: 18px;
+    }
+
+    .dato-producto {
+        font-size: 13px;
+    }
+
+    .btn-tienda {
+        width: 100%;
+    }
+}

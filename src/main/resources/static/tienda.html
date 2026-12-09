@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+    <title>Ecoesfera | Tienda natural</title>
+    <link rel="stylesheet" href="/css/tienda.css">
+</head>
+
+<body>
+
+<header class="encabezado">
+    <a href="#inicio" class="marca">
+        <span class="marca-icono">🌿</span>
+        <span>ECO<span>ESFERA</span></span>
+    </a>
+
+    <nav class="navegacion">
+        <a href="#inicio">Inicio</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="/catalogo.html">Productos</a>
+        <a href="/mi-cuenta.html">Mi cuenta</a>
+
+        <button class="boton-carrito" id="abrirCarrito">
+            🛒 Carrito (<span id="contadorCarrito">0</span>)
+        </button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- BIENVENIDA -->
+    <section class="hero" id="inicio">
+        <div class="hero-contenido">
+
+            <div class="etiqueta">
+                ✦ BIENESTAR NATURAL · BIENVENIDO A ECOESFERA
+            </div>
+
+            <h1>
+                Bienvenido a
+                <span>Ecoesfera.</span>
+            </h1>
+
+            <p>
+                Un espacio creado para quienes buscan cuidar su bienestar
+                de manera natural. En Ecoesfera encontrarás productos
+                naturales seleccionados para acompañar tu estilo de vida
+                y ayudarte a construir hábitos más saludables.
+
+                Queremos ofrecerte una experiencia de compra sencilla,
+                confiable y agradable, donde descubrir opciones para
+                cuidar de ti sea mucho más fácil.
+            </p>
+
+            <a href="#ofertas" class="boton-principal">
+                Descubrir ofertas →
+            </a>
+
+            <div class="hero-detalles">
+                <div>
+                    <strong>Natural</strong>
+                    <span>Bienestar para ti</span>
+                </div>
+
+                <div>
+                    <strong>Eco</strong>
+                    <span>Estilo de vida</span>
+                </div>
+
+                <div>
+                    <strong>+</strong>
+                    <span>Vida saludable</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="circulo-brillo"></div>
+            <img src="/img/icono.jpeg" alt="Logo de Ecoesfera" class="hero-logo">
+        </div>
+    </section>
+
+
+    <!-- OFERTAS DINÁMICAS -->
+    <section class="ofertas" id="ofertas">
+
+        <div class="ofertas-encabezado">
+            <div>
+                <span class="texto-superior">PROMOCIONES ECOESFERA</span>
+
+                <h2>Ofertas especiales para ti</h2>
+
+                <p>
+                    Descubre nuestras promociones y encuentra nuevas
+                    opciones para cuidar tu bienestar.
+                </p>
+            </div>
+
+            <div class="ofertas-etiqueta">
+                ✦ Ofertas destacadas
+            </div>
+        </div>
+
+        <!-- Las ofertas se cargan desde la API -->
+        <div class="ofertas-grid" id="ofertasGrid">
+
+            <p class="ofertas-cargando">
+                Cargando nuestras promociones...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FRANJA INFORMATIVA -->
+    <section class="franja-info">
+
+        <div class="franja-icono">🌱</div>
+
+        <div>
+            <h3>Elige una vida más natural</h3>
+
+            <p>
+                Explora nuestro catálogo y encuentra productos
+                para acompañar tu día a día.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- BENEFICIOS -->
+    <section class="beneficios">
+
+        <article class="beneficio">
+            <div class="icono">🔒</div>
+            <h3>Compra segura</h3>
+            <p>Una experiencia de compra sencilla y organizada.</p>
+        </article>
+
+        <article class="beneficio">
+            <div class="icono">⚡</div>
+            <h3>Experiencia digital</h3>
+            <p>Consulta nuestro catálogo desde cualquier dispositivo.</p>
+        </article>
+
+    </section>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+<footer class="pie-inicio">
+
+    <div class="pie-contenido">
+
+        <div class="pie-marca">
+
+            <a href="#inicio" class="marca">
+                <span class="marca-icono">🌿</span>
+                <span>ECO<span>ESFERA</span></span>
+            </a>
+
+            <p>
+                Bienestar natural para tu vida.
+                Descubre productos que acompañan
+                tu camino hacia un estilo de vida saludable.
+            </p>
+
+        </div>
+
+        <div class="pie-enlaces">
+            <h3>Explora Ecoesfera</h3>
+            <a href="#inicio">Inicio</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="/catalogo.html">Productos</a>
+            <a href="/mi-cuenta.html">Mi cuenta</a>
+        </div>
+
+        <div class="pie-enlaces">
+            <h3>Información</h3>
+            <a href="/mis-pedidos.html">Mis pedidos</a>
+            <a href="/index.html">Administración</a>
+        </div>
+
+    </div>
+
+    <div class="pie-inferior">
+        <p>© 2026 Ecoesfera. Todos los derechos reservados.</p>
+        <span>Proyecto formativo SENA ADSO</span>
+    </div>
+
+</footer>
+
+
+<!-- FONDO DEL CARRITO -->
+<div class="fondo-carrito" id="fondoCarrito"></div>
+
+
+<!-- PANEL DEL CARRITO -->
+<aside class="panel-carrito" id="panelCarrito">
+
+    <div class="carrito-encabezado">
+
+        <div>
+            <span class="texto-superior">TU SELECCIÓN</span>
+            <h2>Mi carrito</h2>
+        </div>
+
+        <button
+            class="cerrar-carrito"
+            id="cerrarCarrito"
+            aria-label="Cerrar carrito">
+            ×
+        </button>
+
+    </div>
+
+    <div class="carrito-contenido" id="contenidoCarrito">
+        <p class="carrito-vacio">Tu carrito está vacío.</p>
+    </div>
+
+    <div class="carrito-pie">
+
+        <div class="subtotal">
+            <span>Subtotal</span>
+            <strong id="subtotalCarrito">$0</strong>
+        </div>
+
+        <button class="boton-comprar" id="continuarCompra">
+            Continuar compra →
+        </button>
+
+        <p class="nota-carrito">
+            El proceso de compra y pago simulado se habilitará
+            en la siguiente etapa.
+        </p>
+
+    </div>
+
+</aside>
+
+
+<!-- NOTIFICACIÓN -->
+<div class="notificacion" id="notificacion"></div>
+
+
+<script>
+
+    // =========================================
+    // CONFIGURACIÓN DEL CARRITO
+    // =========================================
+
+    const CLAVE_CARRITO = "ecoesfera_carrito";
+
+    const panelCarrito = document.getElementById("panelCarrito");
+    const fondoCarrito = document.getElementById("fondoCarrito");
+    const contenidoCarrito = document.getElementById("contenidoCarrito");
+    const contadorCarrito = document.getElementById("contadorCarrito");
+    const subtotalCarrito = document.getElementById("subtotalCarrito");
+    const ofertasGrid = document.getElementById("ofertasGrid");
+
+    let carrito = cargarCarrito();
+
+
+    // =========================================
+    // CARGAR CARRITO
+    // =========================================
+
+    function cargarCarrito() {
+
+        try {
+
+            const datos = JSON.parse(
+                localStorage.getItem(CLAVE_CARRITO)
+            );
+
+            return Array.isArray(datos) ? datos : [];
+
+        } catch (error) {
+
+            return [];
+
+        }
+
+    }
+
+
+    // =========================================
+    // GUARDAR CARRITO
+    // =========================================
+
+    function guardarCarrito() {
+
+        localStorage.setItem(
+            CLAVE_CARRITO,
+            JSON.stringify(carrito)
+        );
+
+    }
+
+
+    // =========================================
+    // FORMATO DE PRECIOS
+    // =========================================
+
+    function formatoPrecio(valor) {
+
+        return new Intl.NumberFormat("es-CO", {
+            style: "currency",
+            currency: "COP",
+            maximumFractionDigits: 0
+        }).format(Number(valor) || 0);
+
+    }
+
+
+    // =========================================
+    // NOTIFICACIONES
+    // =========================================
+
+    function mostrarNotificacion(mensaje) {
+
+        const notificacion = document.getElementById("notificacion");
+
+        notificacion.textContent = mensaje;
+        notificacion.classList.add("mostrar");
+
+        setTimeout(() => {
+            notificacion.classList.remove("mostrar");
+        }, 2500);
+
+    }
+
+
+    // =========================================
+    // CARGAR OFERTAS DESDE SPRING BOOT
+    // =========================================
+
+    async function cargarOfertas() {
+
+        try {
+
+            const respuesta = await fetch("/api/ofertas/vigentes");
+
+            if (!respuesta.ok) {
+
+                throw new Error("No fue posible consultar las ofertas.");
+
+            }
+
+            const ofertas = await respuesta.json();
+
+            ofertasGrid.replaceChildren();
+
+            if (ofertas.length === 0) {
+
+                const mensaje = document.createElement("p");
+
+                mensaje.className = "ofertas-cargando";
+                mensaje.textContent =
+                    "Actualmente no tenemos ofertas disponibles.";
+
+                ofertasGrid.appendChild(mensaje);
+
+                return;
+
+            }
+
+            ofertas.forEach(oferta => {
+
+                const tarjeta = document.createElement("article");
+                tarjeta.className = "oferta-card";
+
+                // Imagen
+                const imagenContenedor = document.createElement("div");
+                imagenContenedor.className = "oferta-imagen";
+
+                const imagen = document.createElement("img");
+
+                imagen.src = "/img/" + oferta.imagen;
+                imagen.alt = oferta.nombreProducto;
+
+                imagen.onerror = function () {
+                    this.style.display = "none";
+                };
+
+                const descuento = document.createElement("span");
+
+                descuento.className = "descuento";
+                descuento.textContent =
+                    "-" + Number(oferta.porcentajeDescuento) + "%";
+
+                imagenContenedor.append(imagen, descuento);
+
+
+                // Información
+                const informacion = document.createElement("div");
+                informacion.className = "oferta-info";
+
+                const categoria = document.createElement("span");
+
+                categoria.className = "oferta-categoria";
+                categoria.textContent = "Promoción especial";
+
+                const nombre = document.createElement("h3");
+
+                nombre.textContent = oferta.nombreProducto;
+
+                const precioAnterior = document.createElement("p");
+
+                precioAnterior.className = "precio-anterior";
+                precioAnterior.textContent =
+                    formatoPrecio(oferta.precioOriginal);
+
+                const precioPromocional = document.createElement("strong");
+
+                precioPromocional.className = "precio-promocional";
+                precioPromocional.textContent =
+                    formatoPrecio(oferta.precioPromocional);
+
+                const boton = document.createElement("button");
+
+                boton.className = "boton-oferta";
+                boton.textContent = "Comprar ahora →";
+
+                boton.addEventListener("click", () => {
+                    agregarOfertaAlCarrito(oferta);
+                });
+
+
+                informacion.append(
+                    categoria,
+                    nombre,
+                    precioAnterior,
+                    precioPromocional,
+                    boton
+                );
+
+                tarjeta.append(
+                    imagenContenedor,
+                    informacion
+                );
+
+                ofertasGrid.appendChild(tarjeta);
+
+            });
+
+        } catch (error) {
+
+            console.error("Error al cargar ofertas:", error);
+
+            ofertasGrid.replaceChildren();
+
+            const mensaje = document.createElement("p");
+
+            mensaje.className = "ofertas-cargando";
+            mensaje.textContent =
+                "No fue posible cargar las ofertas. Intenta nuevamente.";
+
+            ofertasGrid.appendChild(mensaje);
+
+        }
+
+    }
+
+
+    // =========================================
+    // AGREGAR OFERTA AL CARRITO
+    // =========================================
+
+    async function agregarOfertaAlCarrito(oferta) {
+
+        try {
+
+            const respuesta = await fetch(
+                `/api/productos/${oferta.idProducto}`
+            );
+
+            if (!respuesta.ok) {
+
+                throw new Error("No fue posible consultar el producto.");
+
+            }
+
+            const producto = await respuesta.json();
+
+            if (Number(producto.stock) <= 0) {
+
+                mostrarNotificacion(
+                    "Este producto no tiene existencias."
+                );
+
+                return;
+
+            }
+
+            const existente = carrito.find(item =>
+                Number(item.idProducto) === Number(oferta.idProducto)
+            );
+
+            if (existente) {
+
+                if (
+                    Number(existente.cantidad) >= Number(producto.stock)
+                ) {
+
+                    mostrarNotificacion(
+                        "No hay más unidades disponibles."
+                    );
+
+                    return;
+
+                }
+
+                existente.cantidad =
+                    Number(existente.cantidad) + 1;
+
+                existente.precioVenta =
+                    Number(oferta.precioPromocional);
+
+                existente.stock = Number(producto.stock);
+
+            } else {
+
+                carrito.push({
+
+                    idProducto: producto.idProducto,
+
+                    nombre: producto.nombre,
+
+                    precioVenta: Number(oferta.precioPromocional),
+
+                    cantidad: 1,
+
+                    stock: Number(producto.stock)
+
+                });
+
+            }
+
+            guardarCarrito();
+
+            actualizarCarrito();
+
+            mostrarNotificacion(
+                "¡Oferta agregada al carrito!"
+            );
+
+        } catch (error) {
+
+            console.error("Error al agregar oferta:", error);
+
+            mostrarNotificacion(
+                "No fue posible agregar el producto."
+            );
+
+        }
+
+    }
+
+
+    // =========================================
+    // ACTUALIZAR CARRITO
+    // =========================================
+
+    function actualizarCarrito() {
+
+        const cantidadTotal = carrito.reduce(
+            (total, item) =>
+                total + Number(item.cantidad),
+            0
+        );
+
+        const subtotal = carrito.reduce(
+            (total, item) =>
+                total +
+                Number(item.precioVenta) *
+                Number(item.cantidad),
+            0
+        );
+
+        contadorCarrito.textContent = cantidadTotal;
+
+        subtotalCarrito.textContent = formatoPrecio(subtotal);
+
+        contenidoCarrito.replaceChildren();
+
+        if (carrito.length === 0) {
+
+            const vacio = document.createElement("p");
+
+            vacio.className = "carrito-vacio";
+            vacio.textContent = "Tu carrito está vacío.";
+
+            contenidoCarrito.appendChild(vacio);
+
+            return;
+
+        }
+
+        carrito.forEach(item => {
+
+            const fila = document.createElement("div");
+
+            fila.className = "carrito-item";
+
+            const informacion = document.createElement("div");
+
+            informacion.className = "carrito-item-info";
+
+            const nombre = document.createElement("strong");
+
+            nombre.textContent = item.nombre;
+
+            const precio = document.createElement("span");
+
+            precio.textContent = formatoPrecio(item.precioVenta);
+
+            const controles = document.createElement("div");
+
+            controles.className = "controles-cantidad";
+
+
+            // Disminuir cantidad
+            const menos = document.createElement("button");
+
+            menos.textContent = "−";
+
+            menos.setAttribute(
+                "aria-label",
+                "Disminuir cantidad"
+            );
+
+            menos.addEventListener("click", () => {
+                cambiarCantidad(item.idProducto, -1);
+            });
+
+
+            // Mostrar cantidad
+            const cantidad = document.createElement("span");
+
+            cantidad.textContent = item.cantidad;
+
+
+            // Aumentar cantidad
+            const mas = document.createElement("button");
+
+            mas.textContent = "+";
+
+            mas.setAttribute(
+                "aria-label",
+                "Aumentar cantidad"
+            );
+
+            mas.addEventListener("click", () => {
+                cambiarCantidad(item.idProducto, 1);
+            });
+
+
+            // Eliminar producto
+            const eliminar = document.createElement("button");
+
+            eliminar.className = "eliminar-item";
+            eliminar.textContent = "Eliminar";
+
+            eliminar.addEventListener("click", () => {
+                eliminarDelCarrito(item.idProducto);
+            });
+
+
+            controles.append(
+                menos,
+                cantidad,
+                mas
+            );
+
+            informacion.append(
+                nombre,
+                precio,
+                controles,
+                eliminar
+            );
+
+            fila.appendChild(informacion);
+
+            contenidoCarrito.appendChild(fila);
+
+        });
+
+    }
+
+
+    // =========================================
+    // CAMBIAR CANTIDAD
+    // =========================================
+
+    function cambiarCantidad(idProducto, cambio) {
+
+        const item = carrito.find(elemento =>
+            Number(elemento.idProducto) === Number(idProducto)
+        );
+
+        if (!item) return;
+
+        const nuevaCantidad =
+            Number(item.cantidad) + cambio;
+
+        if (nuevaCantidad <= 0) {
+
+            eliminarDelCarrito(idProducto);
+
+            return;
+
+        }
+
+        if (nuevaCantidad > Number(item.stock)) {
+
+            mostrarNotificacion(
+                "No hay más unidades disponibles."
+            );
+
+            return;
+
+        }
+
+        item.cantidad = nuevaCantidad;
+
+        guardarCarrito();
+
+        actualizarCarrito();
+
+    }
+
+
+    // =========================================
+    // ELIMINAR DEL CARRITO
+    // =========================================
+
+    function eliminarDelCarrito(idProducto) {
+
+        carrito = carrito.filter(item =>
+            Number(item.idProducto) !== Number(idProducto)
+        );
+
+        guardarCarrito();
+
+        actualizarCarrito();
+
+        mostrarNotificacion("Producto eliminado.");
+
+    }
+
+
+    // =========================================
+    // ABRIR CARRITO
+    // =========================================
+
+    function abrirPanelCarrito() {
+
+        panelCarrito.classList.add("activo");
+
+        fondoCarrito.classList.add("activo");
+
+    }
+
+
+    // =========================================
+    // CERRAR CARRITO
+    // =========================================
+
+    function cerrarPanelCarrito() {
+
+        panelCarrito.classList.remove("activo");
+
+        fondoCarrito.classList.remove("activo");
+
+    }
+
+
+    // =========================================
+    // EVENTOS DEL CARRITO
+    // =========================================
+
+    document.getElementById("abrirCarrito")
+        .addEventListener("click", abrirPanelCarrito);
+
+    document.getElementById("cerrarCarrito")
+        .addEventListener("click", cerrarPanelCarrito);
+
+    fondoCarrito.addEventListener(
+        "click",
+        cerrarPanelCarrito
+    );
+
+
+    // =========================================
+    // CONTINUAR COMPRA
+    // =========================================
+
+    document.getElementById("continuarCompra")
+        .addEventListener("click", function () {
+
+            if (carrito.length === 0) {
+
+                mostrarNotificacion(
+                    "Agrega productos antes de continuar."
+                );
+
+                return;
+
+            }
+
+            window.location.href = "/checkout.html";
+
+        });
+
+
+    // =========================================
+    // INICIALIZAR TIENDA
+    // =========================================
+
+    actualizarCarrito();
+
+    cargarOfertas();
+
+</script>
+
+</body>
+</html>

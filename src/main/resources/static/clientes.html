@@ -5,12 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
 
     <title>Clientes | Ecoesfera CRM</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 
     <style>
+        /* CONTENIDO PRINCIPAL */
         .contenido {
             flex: 1;
             min-width: 0;
@@ -18,136 +20,214 @@
         }
 
         .encabezado-modulo {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .encabezado-modulo h1 {
-            color: var(--azul);
+            color: var(--verde-claro, #72f0bd);
             font-size: 28px;
             margin-bottom: 8px;
         }
 
+        .encabezado-modulo p {
+            color: var(--texto, #a9c3b5);
+        }
+
+        /* TARJETAS */
         .tarjeta {
-            background: var(--blanco);
-            border: 1px solid var(--borde);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 22px;
+            background: var(--panel, #10251b);
+            border: 1px solid var(--borde, #244536);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
         }
 
         .tarjeta h2 {
-            color: var(--azul);
-            margin-bottom: 20px;
+            color: var(--verde-claro, #72f0bd);
+            margin-bottom: 22px;
+            font-size: 19px;
         }
 
+        /* FORMULARIO */
         #formularioCliente {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            gap: 20px;
         }
 
         .grupo-formulario {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
         }
 
         .grupo-formulario label {
-            font-weight: bold;
+            font-weight: 600;
             font-size: 14px;
+            color: var(--blanco, #f2fff8);
         }
 
         .grupo-formulario input {
-            padding: 12px;
-            border: 1px solid var(--borde);
-            border-radius: 7px;
+            padding: 12px 14px;
+            background: #091b13;
+            color: var(--blanco, #f2fff8);
+            border: 1px solid var(--borde, #244536);
+            border-radius: 8px;
             font-size: 14px;
             width: 100%;
             box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .grupo-formulario input:focus {
-            outline: none;
-            border-color: var(--azul);
-            box-shadow: 0 0 0 2px rgba(23, 74, 126, 0.12);
+            border-color: var(--verde, #20d49a);
+            box-shadow: 0 0 0 3px rgba(32, 212, 154, 0.12);
         }
 
+        .grupo-formulario input::placeholder {
+            color: #71877a;
+        }
+
+        /* BOTÓN DEL FORMULARIO */
         #formularioCliente button {
             grid-column: 1 / -1;
             width: fit-content;
             padding: 12px 24px;
-            background: var(--azul);
-            color: white;
+            background: linear-gradient(135deg, var(--verde, #20d49a), #159c70);
+            color: #04150e;
             border: none;
-            border-radius: 7px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
             cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         #formularioCliente button:hover {
-            background: #10385f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(32, 212, 154, 0.2);
         }
 
+        #formularioCliente button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* MENSAJES */
         #mensaje {
-            margin-top: 15px;
-            font-weight: bold;
+            margin-top: 18px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--verde-claro, #72f0bd);
         }
 
+        /* TABLA */
         .tabla-contenedor {
             width: 100%;
             overflow-x: auto;
+            border-radius: 9px;
         }
 
         .tabla-contenedor table {
             width: 100%;
             min-width: 850px;
             border-collapse: collapse;
+            color: var(--blanco, #f2fff8);
         }
 
         .tabla-contenedor th {
-            background: var(--verde-claro);
-            color: var(--azul);
+            background: #174a35;
+            color: #b5f34d;
             padding: 14px;
             text-align: left;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: 14px;
         }
 
         .tabla-contenedor td {
-            padding: 12px;
-            border-bottom: 1px solid var(--borde);
+            padding: 13px;
+            border-bottom: 1px solid var(--borde, #244536);
+            color: var(--blanco, #f2fff8);
+            font-size: 14px;
+        }
+
+        .tabla-contenedor tbody tr {
+            background: #10251b;
+            transition: background 0.2s;
+        }
+
+        .tabla-contenedor tbody tr:nth-child(even) {
+            background: #0c1f16;
         }
 
         .tabla-contenedor tbody tr:hover {
-            background: #f8fbf8;
+            background: #183629;
         }
 
+        .tabla-contenedor tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BOTONES DE ACCIONES */
         .tabla-contenedor td button {
-            padding: 8px 11px;
-            margin: 2px;
+            padding: 8px 12px;
+            margin: 3px;
             border: none;
-            border-radius: 5px;
-            color: white;
+            border-radius: 6px;
+            color: #ffffff;
             cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .tabla-contenedor td button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
         }
 
         .tabla-contenedor td button:first-child {
-            background: var(--azul);
+            background: #176b50;
+            color: #ffffff;
         }
 
         .tabla-contenedor td button:last-child {
-            background: #c62828;
+            background: #8f3038;
+            color: #ffffff;
         }
 
+        /* PIE DE PÁGINA */
         .pie {
             margin-top: 25px;
+            padding: 18px 0;
+            color: var(--texto, #a9c3b5);
+            font-size: 13px;
+            border-top: 1px solid var(--borde, #244536);
         }
 
+        /* RESPONSIVE */
         @media (max-width: 768px) {
             .contenido {
                 padding: 18px;
             }
 
+            .encabezado-modulo h1 {
+                font-size: 23px;
+            }
+
             #formularioCliente {
                 grid-template-columns: 1fr;
+            }
+
+            #formularioCliente button {
+                width: 100%;
+            }
+
+            .tarjeta {
+                padding: 18px;
             }
         }
     </style>
@@ -158,28 +238,27 @@
 
     <div class="contenedor">
 
-        
-    <!-- MENÚ LATERAL -->
-    <aside class="menu-lateral">
+        <!-- MENÚ LATERAL -->
+        <aside class="menu-lateral">
 
-    <div class="logo">🌿Ecoesfera</div>
-    <p class="subtitulo-logo">Gestión de productos naturales</p>
+            <div class="logo">🌿Ecoesfera</div>
+            <p class="subtitulo-logo">Gestión de productos naturales</p>
 
-    <h3>Principal</h3>
-    <a href="/index.html">⌂ Inicio</a><br>
-    <a href="/productos.html">▣ Productos</a><br>
-    <a href="/categorias.html">▤ Categorías</a><br>
+            <h3>Principal</h3>
+            <a href="/index.html">⌂ Inicio</a><br>
+            <a href="/productos.html">▣ Productos</a><br>
+            <a href="/categorias.html">▤ Categorías</a><br>
 
-    <h3>Gestión comercial</h3>
-    <a href="/clientes.html" class="activo">👥 Clientes</a><br>
-    <a href="/proveedores.html">🏢 Proveedores</a><br>
-    <a href="/ventas.html">💰 Ventas</a><br>
+            <h3>Gestión comercial</h3>
+            <a href="/clientes.html" class="activo">👥 Clientes</a><br>
+            <a href="/proveedores.html">🏢 Proveedores</a><br>
+            <a href="/ventas.html">💰 Ventas</a>
+            <a href="/ofertas.html">🏷️ Ofertas</a>
 
-    <h3>Sistema</h3>
-    <a href="/usuarios.html">👤 Usuarios</a><br>
+            <h3>Sistema</h3>
+            <a href="/usuarios.html">👤 Usuarios</a><br>
 
-    </aside>
-
+        </aside>
 
         <!-- CONTENIDO PRINCIPAL -->
         <main class="contenido">

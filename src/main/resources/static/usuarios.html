@@ -4,43 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
     <title>Usuarios | Ecoesfera</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 
     <style>
         .contenido {
+            flex: 1;
+            min-width: 0;
             padding: 30px;
         }
 
         .encabezado-modulo {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .encabezado-modulo h1 {
-            color: var(--azul);
+            color: var(--verde-claro, #72f0bd);
             margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .encabezado-modulo p {
+            color: var(--texto, #a9c3b5);
         }
 
         .contenedor-formulario,
         .contenedor-tabla {
-            background: var(--blanco);
+            background: var(--panel, #10251b);
             padding: 25px;
-            border-radius: 12px;
-            border: 1px solid var(--borde);
+            border-radius: 14px;
+            border: 1px solid var(--borde, #244536);
             margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
         }
 
         .contenedor-formulario h2,
         .contenedor-tabla h2 {
-            color: var(--azul);
-            margin-bottom: 20px;
+            color: var(--verde-claro, #72f0bd);
+            margin-bottom: 22px;
+            font-size: 19px;
         }
 
         .formulario-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
         }
 
         .grupo-formulario {
@@ -49,40 +59,68 @@
 
         .grupo-formulario label {
             display: block;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
+            color: var(--blanco, #f2fff8);
             font-weight: 600;
+            font-size: 14px;
         }
 
         .grupo-formulario input,
         .grupo-formulario select {
             width: 100%;
-            padding: 11px;
-            border: 1px solid var(--borde);
-            border-radius: 7px;
-            font-size: 15px;
+            padding: 12px 14px;
+            border: 1px solid var(--borde, #244536);
+            border-radius: 8px;
+            font-size: 14px;
             box-sizing: border-box;
+            background: #091b13;
+            color: var(--blanco, #f2fff8);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .grupo-formulario input::placeholder {
+            color: #71877a;
+        }
+
+        .grupo-formulario input:focus,
+        .grupo-formulario select:focus {
+            border-color: var(--verde, #20d49a);
+            box-shadow: 0 0 0 3px rgba(32, 212, 154, 0.12);
+        }
+
+        .grupo-formulario select option {
+            background: #10251b;
+            color: #f2fff8;
         }
 
         .ayuda {
             display: block;
-            margin-top: 5px;
-            color: #666;
+            margin-top: 7px;
+            color: var(--texto, #a9c3b5);
             font-size: 12px;
         }
 
         .acciones {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            margin-top: 24px;
         }
 
         .btn {
             padding: 11px 18px;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
         }
 
         .btn:disabled {
@@ -91,78 +129,121 @@
         }
 
         .btn-guardar {
-            background: var(--azul);
-            color: white;
+            background: var(--verde, #20d49a);
+            color: #062016;
         }
 
         .btn-cancelar {
-            background: #e0e0e0;
-            color: #333;
+            background: #263b31;
+            color: #e4f4e9;
+            border: 1px solid #3a5848;
         }
 
         .btn-editar {
-            background: var(--azul);
-            color: white;
+            background: #176b50;
+            color: #ffffff;
             margin-right: 5px;
             margin-bottom: 5px;
         }
 
         .btn-eliminar {
-            background: #c62828;
-            color: white;
+            background: #8f3038;
+            color: #ffffff;
             margin-bottom: 5px;
         }
 
         .tabla-contenedor {
+            width: 100%;
             overflow-x: auto;
+            border-radius: 9px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             min-width: 850px;
+            color: var(--blanco, #f2fff8);
         }
 
-        th, td {
-            padding: 13px;
+        th,
+        td {
+            padding: 14px;
             text-align: left;
-            border-bottom: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde, #244536);
+            font-size: 14px;
         }
 
         th {
-            background: var(--azul);
-            color: white;
+            background: #174a35;
+            color: #b5f34d;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            background: #10251b;
+            transition: background 0.2s;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #0c1f16;
+        }
+
+        tbody tr:hover {
+            background: #183629;
         }
 
         .mensaje {
-            padding: 12px;
-            border-radius: 7px;
-            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 16px;
             display: none;
+            font-size: 14px;
         }
 
         .mensaje-exito {
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: rgba(32, 212, 154, 0.12);
+            color: #72f0bd;
+            border: 1px solid rgba(32, 212, 154, 0.3);
         }
 
         .mensaje-error {
-            background: #ffebee;
-            color: #c62828;
+            background: rgba(220, 65, 75, 0.12);
+            color: #ff9299;
+            border: 1px solid rgba(220, 65, 75, 0.3);
         }
 
         .estado-carga {
-            padding: 15px;
-            color: #666;
+            padding: 18px;
+            color: var(--texto, #a9c3b5);
+            text-align: center;
         }
 
         @media (max-width: 700px) {
             .contenido {
-                padding: 15px;
+                padding: 18px;
+            }
+
+            .encabezado-modulo h1 {
+                font-size: 23px;
+            }
+
+            .contenedor-formulario,
+            .contenedor-tabla {
+                padding: 18px;
             }
 
             .formulario-grid {
                 grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones .btn {
+                width: 100%;
             }
         }
     </style>
@@ -186,7 +267,8 @@
             <h3>Gestión comercial</h3>
             <a href="/clientes.html">👥 Clientes</a><br>
             <a href="/proveedores.html">🏢 Proveedores</a><br>
-            <a href="/ventas.html">💰 Ventas</a><br>
+            <a href="/ventas.html">💰 Ventas</a>
+            <a href="/ofertas.html">🏷️ Ofertas</a>
 
             <h3>Sistema</h3>
             <a href="/usuarios.html" class="activo">👤 Usuarios</a><br>

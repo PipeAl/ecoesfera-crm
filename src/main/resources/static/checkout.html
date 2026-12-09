@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+
+    <title>Finalizar compra | Ecoesfera</title>
+
+    <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <a href="/tienda.html" class="marca">
+            <img src="/img/icono.jpeg" alt="Ecoesfera">
+            <span>Ecoesfera</span>
+        </a>
+
+        <a href="/tienda.html" class="volver">← Volver a la tienda</a>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <span class="etiqueta">FINALIZAR PEDIDO</span>
+            <h1>Estás a un paso de tu bienestar.</h1>
+            <p>Completa tus datos y revisa tu pedido antes de confirmar.</p>
+        </section>
+
+        <div class="contenido-compra">
+
+            <section class="formulario-panel">
+
+                <form id="formularioCompra">
+
+                    <div class="seccion-formulario">
+                        <h2>01. Datos personales</h2>
+                        <p>Necesitamos tus datos para registrar tu compra.</p>
+
+                        <div class="campos-grid">
+
+                            <div class="campo">
+                                <label for="nombres">Nombres *</label>
+                                <input type="text" id="nombres" required maxlength="100">
+                            </div>
+
+                            <div class="campo">
+                                <label for="apellidos">Apellidos *</label>
+                                <input type="text" id="apellidos" required maxlength="100">
+                            </div>
+
+                            <div class="campo">
+                                <label for="documento">Número de documento *</label>
+                                <input type="text" id="documento" required maxlength="20">
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" required maxlength="20">
+                            </div>
+
+                            <div class="campo campo-completo">
+                                <label for="correo">Correo electrónico *</label>
+                                <input type="email" id="correo" required maxlength="150">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="seccion-formulario">
+                        <h2>02. Dirección de entrega</h2>
+                        <p>Indica dónde deseas recibir tu pedido.</p>
+
+                        <div class="campo">
+                            <label for="direccion">Dirección completa *</label>
+                            <input type="text" id="direccion" required maxlength="200"
+                                placeholder="Ej. Calle 10 # 20-30, barrio Centro">
+                        </div>
+                    </div>
+
+                    <div class="seccion-formulario">
+                        <h2>03. Método de pago</h2>
+                        <p>Selecciona cómo deseas simular el pago de tu compra.</p>
+
+                        <label class="metodo-pago">
+                            <input type="radio" name="metodoPago" value="SIMULADO" checked>
+                            <span>
+                                <strong>Pago en línea simulado</strong>
+                                <small>Entorno de demostración. No se realizará ningún cobro real.</small>
+                            </span>
+                            <span class="icono-pago">✓</span>
+                        </label>
+
+                        <div class="aviso-pago">
+                            <strong>Pago de demostración</strong>
+                            <p>Al confirmar, el sistema simulará una transacción exitosa.
+                            No ingreses números de tarjeta ni información bancaria.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnConfirmar" class="btn-confirmar">
+                        Confirmar pedido
+                        <span>→</span>
+                    </button>
+
+                    <p class="seguridad">
+                        🔒 Compra de demostración de Ecoesfera.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <aside class="resumen-panel">
+                <h2>Resumen del pedido</h2>
+
+                <div id="productosResumen" class="productos-resumen">
+                    <p>Cargando productos...</p>
+                </div>
+
+                <div class="linea-resumen">
+                    <span>Subtotal</span>
+                    <strong id="subtotalCompra">$0</strong>
+                </div>
+
+                <div class="linea-resumen">
+                    <span>Envío</span>
+                    <strong class="envio-gratis">Gratis</strong>
+                </div>
+
+                <div class="total-resumen">
+                    <span>Total</span>
+                    <strong id="totalCompra">$0</strong>
+                </div>
+
+                <p class="nota-resumen">
+                    Los precios corresponden al catálogo actual de Ecoesfera.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <span>Ecoesfera</span>
+        <p>Gestión de productos naturales · 2026</p>
+    </footer>
+
+    <div id="notificacion" class="notificacion"></div>
+
+    <script src="/js/checkout.js"></script>
+
+</body>
+</html>

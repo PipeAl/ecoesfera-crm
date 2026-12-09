@@ -1,0 +1,486 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #071410;
+    --fondo-secundario: #0c1d16;
+    --verde: #7cfc00;
+    --verde-claro: #a5ff55;
+    --texto: #f1f5f2;
+    --texto-secundario: #9baaa1;
+    --borde: rgba(124, 252, 0, 0.16);
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(124, 252, 0, 0.09), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(0, 180, 100, 0.08), transparent 35%),
+        var(--fondo);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    width: 100%;
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borde);
+    background: rgba(7, 20, 16, 0.88);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo-icono {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #071410;
+    background: var(--verde);
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 0 20px rgba(124, 252, 0, 0.25);
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navegacion a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navegacion a:hover {
+    color: var(--verde);
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-cuenta {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+/* PRESENTACIÓN */
+
+.presentacion {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.presentacion h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.presentacion h1 span {
+    color: var(--verde);
+}
+
+.presentacion p {
+    max-width: 580px;
+    margin: auto;
+    color: var(--texto-secundario);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* PANEL */
+
+.panel-cuenta {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 32px;
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+    background: rgba(14, 32, 23, 0.78);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.35);
+}
+
+/* PESTAÑAS */
+
+.pestanas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    margin-bottom: 32px;
+    width: 100%;
+}
+
+.pestana {
+    width: 100%;
+    padding: 15px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pestana.activa {
+    background: var(--verde);
+    color: #071410;
+}
+
+.pestana.activa {
+    background: var(--verde);
+    color: #071410;
+}
+
+/* FORMULARIOS */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titulo-formulario {
+    margin-bottom: 8px;
+}
+
+.titulo-formulario h2 {
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.titulo-formulario p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo label {
+    color: #dce8df;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px 15px;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.campo input::placeholder {
+    color: #687a6e;
+}
+
+.campo input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(124, 252, 0, 0.08);
+}
+
+/* BOTONES */
+
+.boton-principal {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--verde);
+    color: #071410;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.boton-principal:hover {
+    background: var(--verde-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 252, 0, 0.17);
+}
+
+.boton-secundario {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--verde);
+    border-radius: 10px;
+    color: var(--verde);
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.boton-secundario:hover {
+    background: rgba(124, 252, 0, 0.1);
+}
+
+.boton-cerrar {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255, 100, 100, 0.3);
+    border-radius: 10px;
+    background: transparent;
+    color: #ff8585;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-cerrar:hover {
+    background: rgba(255, 80, 80, 0.09);
+}
+
+/* PERFIL */
+
+.perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.perfil-icono {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(124, 252, 0, 0.13);
+    border: 1px solid var(--verde);
+    color: var(--verde);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.perfil .titulo-formulario {
+    text-align: center;
+}
+
+.datos-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.17);
+}
+
+.dato span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.dato strong {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* MENSAJES Y VISIBILIDAD */
+
+.mensaje {
+    min-height: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* FOOTER */
+
+.pie-pagina {
+    padding: 25px 15px;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-secundario);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .encabezado {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .navegacion {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .contenedor-cuenta {
+        padding: 45px 16px;
+    }
+
+    .panel-cuenta {
+        padding: 23px 18px;
+    }
+
+    .presentacion h1 {
+        font-size: 31px;
+    }
+
+
+/* =========================================
+   RECUPERACIÓN DE CONTRASEÑA
+========================================= */
+
+/* Contenedor del enlace */
+.enlace-recuperacion {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* Botón para recuperar contraseña */
+button#enlaceRecuperar,
+button#enlaceRecuperar:link,
+button#enlaceRecuperar:visited,
+button#enlaceRecuperar:hover,
+button#enlaceRecuperar:focus,
+button#enlaceRecuperar:active {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 5px 10px !important;
+    margin: 0 auto !important;
+
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    color: #7cfc00 !important;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+button#enlaceRecuperar:hover {
+    color: #a5ff55 !important;
+    text-decoration: none !important;
+}
+
+/* Formulario de recuperación */
+#formularioRecuperacion {
+    animation: aparecerFormulario 0.35s ease;
+}
+
+/* Animación */
+@keyframes aparecerFormulario {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botón mientras procesa la solicitud */
+.boton-principal:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 650px) {
+    .enlace-recuperacion {
+        margin-top: 8px;
+    }
+
+    button#enlaceRecuperar {
+        font-size: 12px;
+    }
+}
+
+
+}

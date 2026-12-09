@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+
+    <title>Mi cuenta | Ecoesfera</title>
+
+    <link rel="stylesheet" href="/css/mi-cuenta.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="/tienda.html" class="logo">
+            <span class="logo-icono">🌿</span>
+            <span>ECOESFERA</span>
+        </a>
+
+        <nav class="navegacion">
+            <a href="/tienda.html">Inicio</a>
+            <a href="/tienda.html#ofertas">Ofertas</a>
+            <a href="/catalogo.html">Productos</a>
+            <a href="/mi-cuenta.html" class="activo">Mi cuenta</a>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor-cuenta">
+
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion">
+
+            <span class="etiqueta">TU ESPACIO PERSONAL</span>
+
+            <h1>Bienvenido a <span>Ecoesfera</span></h1>
+
+            <p>
+                Accede a tu cuenta, regístrate y administra tu información,
+                tus datos personales y tus compras.
+            </p>
+
+        </section>
+
+        <section class="panel-cuenta">
+
+            <!-- PESTAÑAS -->
+            <div class="pestanas">
+
+                <button
+                    type="button"
+                    class="pestana activa"
+                    id="pestanaLogin">
+                    Iniciar sesión
+                </button>
+
+                <button
+                    type="button"
+                    class="pestana"
+                    id="pestanaRegistro">
+                    Registrarme
+                </button>
+
+            </div>
+
+            <!-- INICIAR SESIÓN -->
+            <form id="formularioLogin" class="formulario">
+
+                <div class="titulo-formulario">
+                    <h2>Iniciar sesión</h2>
+                    <p>Ingresa con tu correo electrónico y contraseña.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="correoLogin">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="correoLogin"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="passwordLogin">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="passwordLogin"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-principal">
+                    Iniciar sesión
+                </button>
+
+                <div id="mensajeLogin" class="mensaje"></div>
+
+                <div style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    text-align: center;
+                    margin-top: 12px;
+                ">
+
+                    <button
+                        type="button"
+                        id="enlaceRecuperar"
+                        style="
+                            display: inline-block;
+                            width: auto;
+                            padding: 5px 10px;
+                            margin: 0 auto;
+                            background: transparent;
+                            border: none;
+                            color: #7cfc00;
+                            font-family: inherit;
+                            font-size: 13px;
+                            font-weight: 700;
+                            text-decoration: none !important;
+                            cursor: pointer;
+                        ">
+                        ¿Olvidaste tu contraseña?
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- RECUPERAR CONTRASEÑA -->
+            <form id="formularioRecuperacion" class="formulario oculto">
+
+                <div class="titulo-formulario">
+                    <h2>Recuperar contraseña</h2>
+
+                    <p>
+                        Ingresa tu documento y correo registrado para
+                        establecer una nueva contraseña.
+                    </p>
+                </div>
+
+                <div class="campo">
+                    <label for="documentoRecuperacion">
+                        Número de documento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="documentoRecuperacion"
+                        placeholder="Tu número de documento"
+                        maxlength="20"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="correoRecuperacion">
+                        Correo electrónico registrado
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correoRecuperacion"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="nuevaPassword">
+                        Nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="nuevaPassword"
+                        placeholder="Mínimo 8 caracteres"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmarNuevaPassword">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarNuevaPassword"
+                        placeholder="Repite tu nueva contraseña"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-principal">
+                    Restablecer contraseña
+                </button>
+
+                <div id="mensajeRecuperacion" class="mensaje"></div>
+
+                <div style="
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    text-align: center;
+                    margin-top: 12px;
+                ">
+
+                    <button
+                        type="button"
+                        id="volverLogin"
+                        style="
+                            display: inline-block;
+                            width: auto;
+                            padding: 5px 10px;
+                            margin: 0 auto;
+                            background: transparent;
+                            border: none;
+                            color: #7cfc00;
+                            font-family: inherit;
+                            font-size: 13px;
+                            font-weight: 700;
+                            text-decoration: none !important;
+                            cursor: pointer;
+                        ">
+                        ← Volver a iniciar sesión
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- REGISTRO DE CLIENTE NUEVO -->
+            <form id="formularioRegistro" class="formulario oculto">
+
+                <div class="titulo-formulario">
+                    <h2>Crear mi cuenta</h2>
+
+                    <p>
+                        Regístrate en Ecoesfera para disfrutar de nuestros
+                        productos y consultar tus compras.
+                    </p>
+                </div>
+
+                <div class="campo">
+                    <label for="nombresRegistro">Nombres</label>
+
+                    <input
+                        type="text"
+                        id="nombresRegistro"
+                        placeholder="Tus nombres"
+                        maxlength="100"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="apellidosRegistro">Apellidos</label>
+
+                    <input
+                        type="text"
+                        id="apellidosRegistro"
+                        placeholder="Tus apellidos"
+                        maxlength="100"
+                        autocomplete="family-name"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="documentoRegistro">Número de documento</label>
+
+                    <input
+                        type="text"
+                        id="documentoRegistro"
+                        placeholder="Tu número de documento"
+                        maxlength="20"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="correoRegistro">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="correoRegistro"
+                        placeholder="ejemplo@correo.com"
+                        maxlength="150"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="telefonoRegistro">Teléfono</label>
+
+                    <input
+                        type="tel"
+                        id="telefonoRegistro"
+                        placeholder="Tu número de teléfono"
+                        maxlength="20"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="direccionRegistro">Dirección</label>
+
+                    <input
+                        type="text"
+                        id="direccionRegistro"
+                        placeholder="Tu dirección de residencia"
+                        maxlength="200"
+                        autocomplete="street-address"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="passwordRegistro">Crear contraseña</label>
+
+                    <input
+                        type="password"
+                        id="passwordRegistro"
+                        placeholder="Mínimo 8 caracteres"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="confirmarPasswordRegistro">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarPasswordRegistro"
+                        placeholder="Repite tu contraseña"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton-principal">
+                    Crear mi cuenta
+                </button>
+
+                <div id="mensajeRegistro" class="mensaje"></div>
+
+            </form>
+
+            <!-- PERFIL DEL CLIENTE -->
+            <section id="perfilCliente" class="perfil oculto">
+
+                <div class="perfil-icono">
+                    <span id="inicialCliente">E</span>
+                </div>
+
+                <div class="titulo-formulario">
+                    <h2>Mi cuenta</h2>
+                    <p>Tu información personal en Ecoesfera.</p>
+                </div>
+
+                <!-- INFORMACIÓN PERSONAL -->
+                <div id="vistaPerfil">
+
+                    <div class="datos-perfil">
+
+                        <div class="dato">
+                            <span>Nombre completo</span>
+                            <strong id="nombrePerfil">-</strong>
+                        </div>
+
+                        <div class="dato">
+                            <span>Documento</span>
+                            <strong id="documentoPerfil">-</strong>
+                        </div>
+
+                        <div class="dato">
+                            <span>Correo electrónico</span>
+                            <strong id="correoPerfil">-</strong>
+                        </div>
+
+                        <div class="dato">
+                            <span>Teléfono</span>
+                            <strong id="telefonoPerfil">-</strong>
+                        </div>
+
+                        <div class="dato">
+                            <span>Dirección</span>
+                            <strong id="direccionPerfil">-</strong>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="botonEditarPerfil"
+                        class="boton-principal">
+                        Editar mis datos
+                    </button>
+
+                    <a href="/mis-pedidos.html" class="boton-secundario">
+                        Consultar mis pedidos
+                    </a>
+
+                    <button
+                        type="button"
+                        id="botonCerrarSesion"
+                        class="boton-cerrar">
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+                <!-- FORMULARIO DE EDICIÓN -->
+                <form id="formularioEditarPerfil" class="formulario oculto">
+
+                    <div class="titulo-formulario">
+                        <h2>Editar mis datos</h2>
+
+                        <p>
+                            Actualiza tu información personal.
+                            Los cambios se guardarán en tu cuenta.
+                        </p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nombresPerfilEditar">Nombres</label>
+
+                        <input
+                            type="text"
+                            id="nombresPerfilEditar"
+                            maxlength="100"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidosPerfilEditar">Apellidos</label>
+
+                        <input
+                            type="text"
+                            id="apellidosPerfilEditar"
+                            maxlength="100"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="documentoPerfilEditar">Documento</label>
+
+                        <input
+                            type="text"
+                            id="documentoPerfilEditar"
+                            readonly
+                        >
+
+                        <small>
+                            El documento de identidad no se puede modificar.
+                        </small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correoPerfilEditar">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correoPerfilEditar"
+                            maxlength="150"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefonoPerfilEditar">Teléfono</label>
+
+                        <input
+                            type="tel"
+                            id="telefonoPerfilEditar"
+                            maxlength="20"
+                            autocomplete="tel"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="direccionPerfilEditar">Dirección</label>
+
+                        <input
+                            type="text"
+                            id="direccionPerfilEditar"
+                            maxlength="200"
+                            autocomplete="street-address"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="botonGuardarPerfil"
+                        class="boton-principal">
+                        Guardar cambios
+                    </button>
+
+                    <button
+                        type="button"
+                        id="botonCancelarEdicion"
+                        class="boton-cerrar">
+                        Cancelar
+                    </button>
+
+                    <div id="mensajeEditarPerfil" class="mensaje"></div>
+
+                </form>
+
+                <div id="mensajePerfil" class="mensaje"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <p>© 2026 Ecoesfera. Bienestar natural para tu vida.</p>
+    </footer>
+
+    <script src="/js/mi-cuenta.js"></script>
+
+</body>
+</html>

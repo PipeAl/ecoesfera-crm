@@ -15,6 +15,25 @@ public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
     // Buscar un cliente activo por su ID
     Optional<Cliente> findByIdClienteAndEstadoTrue(Integer idCliente);
 
+    // Buscar un cliente activo por su documento
+    Optional<Cliente> findByDocumentoAndEstadoTrue(String documento);
+
+    // Buscar un cliente por documento sin importar su estado
+    Optional<Cliente> findByDocumento(String documento);
+
+    // Verificar cliente mediante documento y correo electrónico
+    Optional<Cliente> findByDocumentoAndCorreoIgnoreCase(
+            String documento, String correo
+    );
+
+    // Buscar cliente por correo electrónico
+    Optional<Cliente> findByCorreoIgnoreCase(String correo);
+
+    // Buscar cliente por documento, correo y sin contraseña
+    Optional<Cliente> findByDocumentoAndCorreoIgnoreCaseAndPasswordHashIsNull(
+            String documento, String correo
+    );
+
     // Verificar si el documento ya está registrado
     boolean existsByDocumento(String documento);
 
@@ -30,4 +49,9 @@ public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
     boolean existsByCorreoIgnoreCaseAndIdClienteNot(
             String correo, Integer idCliente
     );
+    // Buscar clientes que todavía no tienen contraseña
+        List<Cliente> findByPasswordHashIsNull();
+
+// Buscar clientes cuya contraseña está vacía
+        List<Cliente> findByPasswordHash(String passwordHash);
 }

@@ -24,6 +24,50 @@ public class ClienteServicio {
         return clienteRepository.findByEstadoTrue();
     }
 
+    // Buscar un cliente activo por su documento
+    public Cliente buscarPorDocumento(String documento) {
+
+    if (documento == null || documento.isBlank()) {
+        return null;
+    }
+
+    return clienteRepository
+            .findByDocumentoAndEstadoTrue(documento.trim())
+            .orElse(null);
+
+    }
+
+   
+    // Buscar cliente por documento sin importar su estado
+    public Cliente buscarClientePorDocumento(String documento) {
+
+        if (documento == null || documento.isBlank()) {
+            return null;
+        }
+
+        return clienteRepository
+                .findByDocumento(documento.trim())
+                .orElse(null);
+    }
+
+    // Verificar cliente mediante documento y correo electrónico
+    public Cliente verificarClientePorDocumentoYCorreo(
+            String documento, String correo) {
+
+        if (documento == null || documento.isBlank()
+                || correo == null || correo.isBlank()) {
+            return null;
+        }
+
+        return clienteRepository
+                .findByDocumentoAndCorreoIgnoreCase(
+                        documento.trim(),
+                        correo.trim()
+                )
+                .orElse(null);
+    }
+
+
     // Buscar cliente activo por ID
     public Cliente buscarCliente(Integer id) {
         return clienteRepository
@@ -64,6 +108,34 @@ public class ClienteServicio {
 
         return clienteRepository.save(cliente);
     }
+    // Reactivar cliente inactivo si no está bloqueado por el administrador
+    public Cliente reactivarClientePorCompra(Cliente cliente, Cliente datosCompra) {
+
+    if (cliente == null) {
+        return null;
+    }
+
+    if (Boolean.TRUE.equals(cliente.getBloqueadoPorAdmin())) {
+        throw new ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "Este cliente está bloqueado por el administrador"
+        );
+    }
+
+    cliente.setEstado(true);
+
+    cliente.setNombres(datosCompra.getNombres().trim());
+    cliente.setApellidos(datosCompra.getApellidos().trim());
+    cliente.setTelefono(datosCompra.getTelefono());
+    cliente.setDireccion(datosCompra.getDireccion());
+
+    if (datosCompra.getCorreo() != null &&
+            !datosCompra.getCorreo().isBlank()) {
+        cliente.setCorreo(normalizarCorreo(datosCompra.getCorreo()));
+    }
+
+    return clienteRepository.save(cliente);
+}
 
     // Actualizar cliente
     public Cliente actualizarCliente(Integer id, Cliente datos) {
@@ -107,8 +179,12 @@ public class ClienteServicio {
         existente.setTelefono(datos.getTelefono());
 
         if (datos.getEstado() != null) {
-            existente.setEstado(datos.getEstado());
+    existente.setEstado(datos.getEstado());
+
+        if (Boolean.FALSE.equals(datos.getEstado())) {
+        existente.setBloqueadoPorAdmin(true);
         }
+    }
 
         return clienteRepository.save(existente);
     }
@@ -163,14 +239,16 @@ public class ClienteServicio {
         return correo.trim().toLowerCase();
     }
 
-    // Eliminación lógica del cliente
+    // Bloquear cliente desde el panel administrativo
     public void eliminarCliente(Integer id) {
 
-        Cliente cliente = buscarCliente(id);
+    Cliente cliente = buscarCliente(id);
 
-        if (cliente != null) {
-            cliente.setEstado(false);
-            clienteRepository.save(cliente);
-        }
+    if (cliente != null) {
+        cliente.setEstado(false);
+        cliente.setBloqueadoPorAdmin(true);
+
+        clienteRepository.save(cliente);
     }
+}
 }

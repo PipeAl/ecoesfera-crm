@@ -4,65 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
 
     <title>Categorías | Ecoesfera CRM</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 
     <style>
-        .contenido {
-            padding: 30px;
-        }
-
+        /* ENCABEZADO */
         .encabezado-modulo {
             margin-bottom: 25px;
         }
 
         .encabezado-modulo h1 {
-            color: var(--azul);
+            color: var(--verde-claro);
             margin-bottom: 8px;
         }
 
+        .encabezado-modulo p {
+            color: var(--texto);
+        }
+
+        /* PANELES */
         .contenedor-formulario,
         .contenedor-tabla {
-            background: var(--blanco);
+            background: var(--panel);
             padding: 25px;
             border-radius: 12px;
             border: 1px solid var(--borde);
             margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
         }
 
         .contenedor-formulario h2,
         .contenedor-tabla h2 {
-            color: var(--azul);
+            color: var(--verde-claro);
             margin-bottom: 20px;
         }
 
+        /* FORMULARIO */
         .grupo-formulario {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .grupo-formulario label {
             display: block;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             font-weight: 600;
+            color: var(--blanco);
         }
 
         .grupo-formulario input,
         .grupo-formulario textarea {
             width: 100%;
-            padding: 11px;
+            padding: 12px 14px;
+            background: #0a1b13;
+            color: var(--blanco);
             border: 1px solid var(--borde);
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 15px;
             box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .grupo-formulario input:focus,
+        .grupo-formulario textarea:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px rgba(32, 212, 154, 0.12);
+        }
+
+        .grupo-formulario input::placeholder,
+        .grupo-formulario textarea::placeholder {
+            color: var(--texto);
+            opacity: 0.7;
         }
 
         .grupo-formulario textarea {
-            min-height: 85px;
+            min-height: 95px;
             resize: vertical;
         }
 
+        /* BOTONES */
         .acciones {
             display: flex;
             gap: 10px;
@@ -72,77 +95,138 @@
         .btn {
             padding: 11px 18px;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
         }
 
         .btn:disabled {
             opacity: 0.6;
             cursor: not-allowed;
+            transform: none;
         }
 
         .btn-guardar,
         .btn-editar {
-            background: var(--azul);
-            color: white;
+            background: linear-gradient(135deg, var(--verde), #159c70);
+            color: #04150e;
+        }
+
+        .btn-guardar:hover,
+        .btn-editar:hover {
+            box-shadow: 0 5px 15px rgba(32, 212, 154, 0.2);
         }
 
         .btn-cancelar {
-            background: #e0e0e0;
-            color: #333;
+            background: #34483e;
+            color: var(--blanco);
+            border: 1px solid #52665b;
+        }
+
+        .btn-cancelar:hover {
+            background: #40594b;
         }
 
         .btn-eliminar {
-            background: #c62828;
-            color: white;
+            background: #852e37;
+            color: #fff;
         }
 
+        .btn-eliminar:hover {
+            background: #a63a45;
+        }
+
+        /* TABLA */
         .tabla-contenedor {
+            width: 100%;
             overflow-x: auto;
+            border-radius: 8px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 650px;
         }
 
-        th, td {
-            padding: 13px;
+        th,
+        td {
+            padding: 14px;
             text-align: left;
             border-bottom: 1px solid var(--borde);
+            color: var(--blanco);
         }
 
         th {
-            background: var(--verde-claro);
-            color: var(--texto);
+            background: #183528;
+            color: var(--verde-claro);
+            font-weight: 700;
+            white-space: nowrap;
         }
 
+        tbody tr {
+            background: #0c1d16;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #142c20;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td .btn {
+            margin: 3px;
+        }
+
+        /* MENSAJES */
         .mensaje {
-            padding: 12px;
-            border-radius: 7px;
+            padding: 13px 15px;
+            border-radius: 8px;
             margin-bottom: 15px;
             display: none;
+            border: 1px solid transparent;
         }
 
         .mensaje-exito {
-            background: #e8f5e9;
-            color: #2e7d32;
+            background: #103522;
+            color: #a8f5c1;
+            border-color: #26794b;
         }
 
         .mensaje-error {
-            background: #ffebee;
-            color: #c62828;
+            background: #351717;
+            color: #ffb4b4;
+            border-color: #813c3c;
         }
 
         .estado-carga {
-            padding: 15px;
-            color: #666;
+            padding: 18px;
+            color: var(--texto);
+            text-align: center;
         }
 
+        /* RESPONSIVE */
         @media (max-width: 700px) {
-            .contenido {
-                padding: 15px;
+            .contenedor-formulario,
+            .contenedor-tabla {
+                padding: 18px;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones .btn {
+                width: 100%;
             }
         }
     </style>
@@ -152,7 +236,6 @@
 
     <div class="contenedor">
 
-        <!-- Menú lateral de navegación -->
         <aside class="menu-lateral">
 
             <div class="logo">🌿Ecoesfera</div>
@@ -167,13 +250,13 @@
             <a href="/clientes.html">👥 Clientes</a>
             <a href="/proveedores.html">🚚 Proveedores</a>
             <a href="/ventas.html">💰 Ventas</a>
+            <a href="/ofertas.html">🏷️ Ofertas</a>
 
             <h3>Sistema</h3>
             <a href="/usuarios.html">👤 Usuarios</a>
 
         </aside>
 
-        <!-- Área principal -->
         <main class="contenido">
 
             <header class="encabezado-modulo">
@@ -181,7 +264,7 @@
                 <p>Administra las categorías de los productos naturales.</p>
             </header>
 
-            <!-- Formulario -->
+            <!-- FORMULARIO -->
             <section class="contenedor-formulario">
 
                 <h2 id="tituloFormulario">Registrar categoría</h2>
@@ -235,7 +318,7 @@
 
             </section>
 
-            <!-- Tabla de categorías -->
+            <!-- TABLA DE CATEGORÍAS -->
             <section class="contenedor-tabla">
 
                 <h2>Categorías registradas</h2>
@@ -276,7 +359,6 @@
 
     </div>
 
-    <!-- JavaScript del módulo de categorías -->
     <script>
 
         const API_URL = "/api/categorias";

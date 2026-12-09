@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+    <title>Ecoesfera | Catálogo de productos</title>
+
+    <link rel="stylesheet" href="/css/tienda.css">
+
+    <style>
+        .producto-imagen {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-imagen-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            height: 100%;
+            min-height: 180px;
+            padding: 18px;
+            box-sizing: border-box;
+            background: radial-gradient(ellipse at center, rgba(20,67,46,.72), rgba(7,20,16,.98));
+            color: #72f0bd;
+            text-align: center;
+        }
+
+        .producto-imagen-fallback[hidden],
+        .producto-imagen img[hidden] {
+            display: none !important;
+        }
+
+        .producto-imagen-fallback-icono {
+            font-size: 34px;
+            line-height: 1;
+        }
+
+        .producto-imagen-fallback-marca {
+            color: #72f0bd;
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .producto-etiqueta-oferta {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #b5f34d, #20d49a);
+            color: #071410;
+            font-size: 12px;
+            font-weight: 900;
+            box-shadow: 0 5px 18px rgba(0,0,0,.28);
+        }
+
+        .producto-pie-contenido {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .producto-precios {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+        }
+
+        .producto-precio-original {
+            color: #9bb3a6;
+            font-size: 13px;
+            text-decoration: line-through;
+        }
+
+        .producto-precio-oferta {
+            color: #72f0bd;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .producto-descuento {
+            color: #b5f34d;
+            font-size: 12px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+    <a href="/tienda.html#inicio" class="marca">
+        <span class="marca-icono">🌿</span>
+        <span>ECO<span>ESFERA</span></span>
+    </a>
+
+    <nav class="navegacion">
+        <a href="/tienda.html#inicio">Inicio</a>
+        <a href="/tienda.html#ofertas">Ofertas</a>
+        <a href="/catalogo.html">Productos</a>
+        <a href="/mi-cuenta.html">Mi cuenta</a>
+
+        <button class="boton-carrito" id="abrirCarrito">
+            🛒 Carrito (<span id="contadorCarrito">0</span>)
+        </button>
+    </nav>
+</header>
+
+<main>
+    <section class="catalogo" id="catalogo">
+
+        <div class="catalogo-encabezado">
+            <div>
+                <span class="texto-superior">DESCUBRE ECOESFERA</span>
+                <h2>Nuestros productos</h2>
+                <p>Encuentra opciones para acompañar tu bienestar.</p>
+            </div>
+
+            <div class="buscador">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="buscarProducto"
+                    placeholder="Buscar producto..."
+                    aria-label="Buscar productos"
+                >
+            </div>
+        </div>
+
+        <div
+            class="filtros-categorias"
+            id="filtrosCategorias"
+            aria-label="Filtrar productos por categoría"
+        ></div>
+
+        <div class="estado-catalogo" id="estadoCatalogo">
+            Cargando productos...
+        </div>
+
+        <div class="productos-grid" id="contenedorProductos"></div>
+    </section>
+</main>
+
+<footer class="pie-pagina">
+    <a href="/tienda.html#inicio" class="marca">
+        <span class="marca-icono">🌿</span>
+        <span>ECO<span>ESFERA</span></span>
+    </a>
+
+    <div class="informacion-footer">
+        <p>Ecoesfera · Tienda virtual de productos naturales</p>
+        <small>Proyecto formativo SENA ADSO</small>
+    </div>
+
+    <a href="/index.html" class="enlace-admin">Administración</a>
+
+    <small>© 2026 Ecoesfera. Todos los derechos reservados.</small>
+</footer>
+
+<div class="fondo-carrito" id="fondoCarrito"></div>
+
+<aside class="panel-carrito" id="panelCarrito">
+    <div class="carrito-encabezado">
+        <div>
+            <span class="texto-superior">TU SELECCIÓN</span>
+            <h2>Mi carrito</h2>
+        </div>
+
+        <button
+            class="cerrar-carrito"
+            id="cerrarCarrito"
+            aria-label="Cerrar carrito"
+        >×</button>
+    </div>
+
+    <div class="carrito-contenido" id="contenidoCarrito">
+        <p class="carrito-vacio">Tu carrito está vacío.</p>
+    </div>
+
+    <div class="carrito-pie">
+        <div class="subtotal">
+            <span>Subtotal</span>
+            <strong id="subtotalCarrito">$0</strong>
+        </div>
+
+        <button class="boton-comprar" id="continuarCompra">
+            Continuar compra →
+        </button>
+
+        <p class="nota-carrito">
+            El proceso de compra y pago simulado se habilitará
+            en la siguiente etapa.
+        </p>
+    </div>
+</aside>
+
+<div class="notificacion" id="notificacion"></div>
+
+<script>
+    // CONFIGURACIÓN
+
+    const API_PRODUCTOS = "/api/productos";
+    const API_CATEGORIAS = "/api/categorias";
+    const API_OFERTAS = "/api/ofertas/vigentes";
+    const CLAVE_CARRITO = "ecoesfera_carrito";
+
+    const contenedorProductos =
+        document.getElementById("contenedorProductos");
+
+    const estadoCatalogo =
+        document.getElementById("estadoCatalogo");
+
+    const buscarProducto =
+        document.getElementById("buscarProducto");
+
+    const filtrosCategorias =
+        document.getElementById("filtrosCategorias");
+
+    const panelCarrito =
+        document.getElementById("panelCarrito");
+
+    const fondoCarrito =
+        document.getElementById("fondoCarrito");
+
+    const contenidoCarrito =
+        document.getElementById("contenidoCarrito");
+
+    const contadorCarrito =
+        document.getElementById("contadorCarrito");
+
+    const subtotalCarrito =
+        document.getElementById("subtotalCarrito");
+
+    let productosDisponibles = [];
+    let categoriasDisponibles = [];
+    let ofertasDisponibles = [];
+    let ofertasPorProducto = new Map();
+    let categoriaSeleccionada = "todos";
+
+    let carrito = cargarCarrito();
+
+
+    // CARGAR CARRITO GUARDADO
+
+    function cargarCarrito() {
+        try {
+            const datos = JSON.parse(
+                localStorage.getItem(CLAVE_CARRITO)
+            );
+
+            return Array.isArray(datos) ? datos : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+
+    // GUARDAR CARRITO
+
+    function guardarCarrito() {
+        localStorage.setItem(
+            CLAVE_CARRITO,
+            JSON.stringify(carrito)
+        );
+    }
+
+
+    // FORMATO DE PRECIOS
+
+    function formatoPrecio(valor) {
+        return new Intl.NumberFormat("es-CO", {
+            style: "currency",
+            currency: "COP",
+            maximumFractionDigits: 0
+        }).format(Number(valor) || 0);
+    }
+
+
+    // NOTIFICACIONES
+
+    function mostrarNotificacion(mensaje) {
+        const notificacion =
+            document.getElementById("notificacion");
+
+        notificacion.textContent = mensaje;
+        notificacion.classList.add("mostrar");
+
+        setTimeout(() => {
+            notificacion.classList.remove("mostrar");
+        }, 2500);
+    }
+
+
+    // CARGAR CATEGORÍAS
+
+    async function cargarCategorias() {
+        try {
+            const respuesta = await fetch(API_CATEGORIAS);
+
+            if (!respuesta.ok) {
+                throw new Error("No fue posible consultar las categorías.");
+            }
+
+            const datos = await respuesta.json();
+
+            categoriasDisponibles = datos.filter(categoria =>
+                categoria.estado === true
+            );
+
+            mostrarCategorias();
+
+        } catch (error) {
+            console.error("Error al cargar categorías:", error);
+
+            filtrosCategorias.replaceChildren();
+            crearBotonCategoria("todos", "Todos");
+
+            mostrarNotificacion(
+                "No se pudieron cargar las categorías."
+            );
+        }
+    }
+
+
+    // MOSTRAR CATEGORÍAS
+
+    function mostrarCategorias() {
+        filtrosCategorias.replaceChildren();
+
+        crearBotonCategoria("todos", "Todos");
+
+        categoriasDisponibles.forEach(categoria => {
+            crearBotonCategoria(
+                categoria.idCategoria,
+                categoria.nombre
+            );
+        });
+
+        actualizarBotonesCategorias();
+    }
+
+
+    // CREAR BOTÓN DE CATEGORÍA
+
+    function crearBotonCategoria(id, nombre) {
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.className = "filtro-categoria";
+        boton.textContent = nombre;
+        boton.dataset.categoria = id;
+
+        boton.addEventListener("click", () => {
+            categoriaSeleccionada = String(id);
+            actualizarBotonesCategorias();
+            aplicarFiltros();
+        });
+
+        filtrosCategorias.appendChild(boton);
+    }
+
+
+    // ACTUALIZAR BOTÓN ACTIVO
+
+    function actualizarBotonesCategorias() {
+        const botones =
+            filtrosCategorias.querySelectorAll(".filtro-categoria");
+
+        botones.forEach(boton => {
+            const activo =
+                boton.dataset.categoria === String(categoriaSeleccionada);
+
+            boton.classList.toggle("activo", activo);
+
+            boton.setAttribute(
+                "aria-pressed",
+                activo ? "true" : "false"
+            );
+        });
+    }
+
+
+    // RUTA DE IMAGEN: MISMO MÉTODO DEL PANEL ADMINISTRATIVO
+
+    function obtenerUrlImagen(valor) {
+        if (
+            valor === null ||
+            valor === undefined ||
+            String(valor).trim() === ""
+        ) {
+            return "";
+        }
+
+        return "/img/" + encodeURIComponent(String(valor).trim());
+    }
+
+
+    // CONSULTAR OFERTAS VIGENTES
+
+    async function cargarOfertas() {
+        try {
+            const respuesta = await fetch(API_OFERTAS);
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    "No fue posible consultar las ofertas vigentes."
+                );
+            }
+
+            const datos = await respuesta.json();
+
+            ofertasDisponibles = Array.isArray(datos) ? datos : [];
+            ofertasPorProducto = new Map();
+
+            ofertasDisponibles.forEach(oferta => {
+                if (
+                    oferta.estado === true &&
+                    oferta.idProducto != null
+                ) {
+                    ofertasPorProducto.set(
+                        Number(oferta.idProducto),
+                        oferta
+                    );
+                }
+            });
+
+        } catch (error) {
+            ofertasDisponibles = [];
+            ofertasPorProducto = new Map();
+
+            console.warn(
+                "No se pudieron cargar las ofertas:",
+                error
+            );
+        }
+    }
+
+
+    // PRECIO ACTUAL DEL PRODUCTO
+
+    function obtenerPrecioActual(producto) {
+        const oferta =
+            ofertasPorProducto.get(Number(producto.idProducto));
+
+        return oferta
+            ? Number(oferta.precioPromocional)
+            : Number(producto.precioVenta);
+    }
+
+
+    // ACTUALIZAR PRECIOS DEL CARRITO
+
+    function actualizarPreciosCarrito() {
+        carrito.forEach(item => {
+            const producto = productosDisponibles.find(producto =>
+                Number(producto.idProducto) === Number(item.idProducto)
+            );
+
+            if (!producto) return;
+
+            const oferta =
+                ofertasPorProducto.get(Number(producto.idProducto));
+
+            item.precioVenta = obtenerPrecioActual(producto);
+            item.precioOriginal = Number(producto.precioVenta);
+            item.enOferta = Boolean(oferta);
+
+            item.porcentajeDescuento = oferta
+                ? Number(oferta.porcentajeDescuento)
+                : null;
+        });
+
+        guardarCarrito();
+    }
+
+
+    // CONSULTAR PRODUCTOS
+
+    async function cargarProductos() {
+        estadoCatalogo.textContent = "Cargando productos...";
+        contenedorProductos.replaceChildren();
+
+        try {
+            const respuesta = await fetch(API_PRODUCTOS);
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    "No fue posible consultar los productos."
+                );
+            }
+
+            const datos = await respuesta.json();
+
+            productosDisponibles = datos.filter(producto =>
+                producto.estado === true &&
+                Number(producto.stock) > 0
+            );
+
+            await cargarOfertas();
+
+            actualizarPreciosCarrito();
+            actualizarCarrito();
+            aplicarFiltros();
+
+        } catch (error) {
+            estadoCatalogo.textContent =
+                "No se pudieron cargar los productos. " +
+                "Verifica que el servidor esté funcionando.";
+
+            console.error(error);
+        }
+    }
+
+
+    // APLICAR FILTROS Y BUSCADOR
+
+    function aplicarFiltros() {
+        const termino =
+            buscarProducto.value.trim().toLowerCase();
+
+        let filtrados = productosDisponibles;
+
+        if (categoriaSeleccionada !== "todos") {
+            filtrados = filtrados.filter(producto =>
+                Number(producto.idCategoria) ===
+                Number(categoriaSeleccionada)
+            );
+        }
+
+        if (termino !== "") {
+            filtrados = filtrados.filter(producto =>
+                (producto.nombre || "")
+                    .toLowerCase()
+                    .includes(termino) ||
+
+                (producto.descripcion || "")
+                    .toLowerCase()
+                    .includes(termino)
+            );
+        }
+
+        mostrarProductos(filtrados);
+    }
+
+
+    // FALLBACK DE IMAGEN
+
+    function crearFallbackImagen() {
+        const fallback = document.createElement("div");
+
+        fallback.className = "producto-imagen-fallback";
+
+        const simbolo = document.createElement("span");
+        simbolo.className = "producto-imagen-fallback-icono";
+        simbolo.textContent = "🌿";
+
+        const marca = document.createElement("strong");
+        marca.className = "producto-imagen-fallback-marca";
+        marca.textContent = "ECOESFERA";
+
+        fallback.append(simbolo, marca);
+
+        return fallback;
+    }
+
+
+    // MOSTRAR PRODUCTOS
+
+    function mostrarProductos(lista) {
+        contenedorProductos.replaceChildren();
+
+        if (lista.length === 0) {
+            estadoCatalogo.textContent =
+                "No encontramos productos disponibles.";
+            return;
+        }
+
+        estadoCatalogo.textContent =
+            lista.length +
+            (lista.length === 1
+                ? " producto disponible"
+                : " productos disponibles");
+
+        lista.forEach(producto => {
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "producto-card";
+
+
+           // IMAGEN DEL PRODUCTO
+
+        imagenContenedor = document.createElement("div");
+        imagenContenedor.className = "producto-imagen";
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "producto-etiqueta";
+        etiqueta.textContent = "DISPONIBLE";
+
+        const imagen = document.createElement("img");
+
+        imagen.alt = producto.nombre || "Producto Ecoesfera";
+        imagen.loading = "lazy";
+
+        // IMPORTANTE: no ocultar la imagen antes de cargarla.
+        imagen.hidden = false;
+
+        const fallbackImagen = crearFallbackImagen();
+        fallbackImagen.hidden = true;
+
+        imagen.onload = function() {
+         imagen.hidden = false;
+         fallbackImagen.hidden = true;
+
+        imagenContenedor.classList.remove("imagen-sin-foto");
+    };
+
+    imagen.onerror = function() {
+    imagen.hidden = true;
+    fallbackImagen.hidden = false;
+
+    imagenContenedor.classList.add("imagen-sin-foto");
+
+    console.error(
+        "No se pudo cargar la imagen:",
+        imagen.src,
+        "Producto:",
+        producto.nombre,
+        "Valor recibido:",
+        producto.imagen
+    );
+};
+
+const urlImagen = obtenerUrlImagen(producto.imagen);
+
+if (urlImagen !== "") {
+    imagen.src = urlImagen;
+} else {
+    imagen.hidden = true;
+    fallbackImagen.hidden = false;
+
+    imagenContenedor.classList.add("imagen-sin-foto");
+}
+
+imagenContenedor.append(
+    etiqueta,
+    imagen,
+    fallbackImagen
+);
+
+
+            // INFORMACIÓN DEL PRODUCTO
+
+            const informacion =
+                document.createElement("div");
+
+            informacion.className = "producto-info";
+
+
+            // NOMBRE
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = producto.nombre;
+
+
+            // CATEGORÍA
+
+            const categoria = document.createElement("span");
+            categoria.className = "producto-categoria";
+
+            const categoriaEncontrada =
+                categoriasDisponibles.find(item =>
+                    Number(item.idCategoria) ===
+                    Number(producto.idCategoria)
+                );
+
+            categoria.textContent = categoriaEncontrada
+                ? categoriaEncontrada.nombre
+                : "Categoría no disponible";
+
+
+            // DESCRIPCIÓN
+
+            const descripcion = document.createElement("p");
+            descripcion.className = "producto-descripcion";
+
+            descripcion.textContent =
+                producto.descripcion ||
+                "Producto natural Ecoesfera.";
+
+
+            // PRECIO, OFERTA Y STOCK
+
+            const pie = document.createElement("div");
+            pie.className = "producto-pie";
+
+            const pieContenido = document.createElement("div");
+            pieContenido.className = "producto-pie-contenido";
+
+            const precios = document.createElement("div");
+            precios.className = "producto-precios";
+
+            const oferta =
+                ofertasPorProducto.get(Number(producto.idProducto));
+
+            if (oferta) {
+                const etiquetaOferta =
+                    document.createElement("span");
+
+                etiquetaOferta.className =
+                    "producto-etiqueta-oferta";
+
+                etiquetaOferta.textContent =
+                    "-" + Number(oferta.porcentajeDescuento) + "%";
+
+                imagenContenedor.appendChild(etiquetaOferta);
+
+                const precioOriginal =
+                    document.createElement("span");
+
+                precioOriginal.className =
+                    "producto-precio-original";
+
+                precioOriginal.textContent =
+                    formatoPrecio(oferta.precioOriginal);
+
+                const precio = document.createElement("strong");
+
+                precio.className =
+                    "producto-precio producto-precio-oferta";
+
+                precio.textContent =
+                    formatoPrecio(oferta.precioPromocional);
+
+                const textoDescuento =
+                    document.createElement("span");
+
+                textoDescuento.className = "producto-descuento";
+
+                textoDescuento.textContent =
+                    "¡Oferta vigente! Ahorras " +
+                    formatoPrecio(
+                        Number(oferta.precioOriginal) -
+                        Number(oferta.precioPromocional)
+                    );
+
+                precios.append(
+                    precioOriginal,
+                    precio,
+                    textoDescuento
+                );
+
+            } else {
+                const precio = document.createElement("strong");
+
+                precio.className = "producto-precio";
+                precio.textContent =
+                    formatoPrecio(producto.precioVenta);
+
+                precios.appendChild(precio);
+            }
+
+            const stock = document.createElement("span");
+            stock.className = "producto-stock";
+            stock.textContent = "Stock: " + producto.stock;
+
+
+            // BOTÓN AGREGAR AL CARRITO
+
+            const boton = document.createElement("button");
+
+            boton.className = "boton-agregar";
+            boton.textContent = "Agregar al carrito +";
+
+            boton.addEventListener("click", () => {
+                agregarAlCarrito(producto);
+            });
+
+
+            // ORGANIZAR TARJETA
+
+            pieContenido.append(precios, stock);
+            pie.appendChild(pieContenido);
+
+            informacion.append(
+                nombre,
+                categoria,
+                descripcion,
+                pie,
+                boton
+            );
+
+            tarjeta.append(
+                imagenContenedor,
+                informacion
+            );
+
+            contenedorProductos.appendChild(tarjeta);
+        });
+    }
+
+
+    // BUSCADOR
+
+    buscarProducto.addEventListener(
+        "input",
+        aplicarFiltros
+    );
+
+
+    // AGREGAR AL CARRITO
+
+    function agregarAlCarrito(producto) {
+        const existente = carrito.find(item =>
+            Number(item.idProducto) ===
+            Number(producto.idProducto)
+        );
+
+        if (existente) {
+            if (
+                Number(existente.cantidad) >=
+                Number(producto.stock)
+            ) {
+                mostrarNotificacion(
+                    "No hay más unidades disponibles."
+                );
+                return;
+            }
+
+            existente.cantidad++;
+            existente.precioVenta =
+                obtenerPrecioActual(producto);
+
+            existente.precioOriginal =
+                Number(producto.precioVenta);
+
+            existente.enOferta =
+                ofertasPorProducto.has(Number(producto.idProducto));
+
+        } else {
+            const oferta =
+                ofertasPorProducto.get(Number(producto.idProducto));
+
+            carrito.push({
+                idProducto: producto.idProducto,
+                nombre: producto.nombre,
+                precioVenta: obtenerPrecioActual(producto),
+                precioOriginal: Number(producto.precioVenta),
+                enOferta: Boolean(oferta),
+                porcentajeDescuento: oferta
+                    ? Number(oferta.porcentajeDescuento)
+                    : null,
+                imagen: producto.imagen,
+                cantidad: 1,
+                stock: Number(producto.stock)
+            });
+        }
+
+        guardarCarrito();
+        actualizarCarrito();
+
+        mostrarNotificacion(
+            "Producto agregado al carrito."
+        );
+    }
+
+
+    // ACTUALIZAR CARRITO
+
+    function actualizarCarrito() {
+        const cantidadTotal = carrito.reduce(
+            (total, item) =>
+                total + Number(item.cantidad),
+            0
+        );
+
+        const subtotal = carrito.reduce(
+            (total, item) =>
+                total +
+                Number(item.precioVenta) *
+                Number(item.cantidad),
+            0
+        );
+
+        contadorCarrito.textContent = cantidadTotal;
+        subtotalCarrito.textContent = formatoPrecio(subtotal);
+
+        contenidoCarrito.replaceChildren();
+
+        if (carrito.length === 0) {
+            const vacio = document.createElement("p");
+
+            vacio.className = "carrito-vacio";
+            vacio.textContent = "Tu carrito está vacío.";
+
+            contenidoCarrito.appendChild(vacio);
+            return;
+        }
+
+        carrito.forEach(item => {
+            const fila = document.createElement("div");
+            fila.className = "carrito-item";
+
+            const informacion =
+                document.createElement("div");
+
+            informacion.className = "carrito-item-info";
+
+            const nombre = document.createElement("strong");
+            nombre.textContent = item.nombre;
+
+            const precio = document.createElement("span");
+            precio.textContent = formatoPrecio(item.precioVenta);
+
+            if (
+                item.enOferta &&
+                Number(item.precioOriginal) > Number(item.precioVenta)
+            ) {
+                const precioAnterior =
+                    document.createElement("small");
+
+                precioAnterior.textContent =
+                    formatoPrecio(item.precioOriginal);
+
+                precioAnterior.style.textDecoration = "line-through";
+                precioAnterior.style.opacity = "0.7";
+
+                informacion.append(
+                    nombre,
+                    precioAnterior,
+                    precio
+                );
+            } else {
+                informacion.append(nombre, precio);
+            }
+
+            const controles =
+                document.createElement("div");
+
+            controles.className = "controles-cantidad";
+
+
+            // DISMINUIR CANTIDAD
+
+            const menos = document.createElement("button");
+            menos.textContent = "−";
+            menos.setAttribute(
+                "aria-label",
+                "Disminuir cantidad"
+            );
+
+            menos.addEventListener("click", () => {
+                cambiarCantidad(item.idProducto, -1);
+            });
+
+
+            // CANTIDAD ACTUAL
+
+            const cantidad = document.createElement("span");
+            cantidad.textContent = item.cantidad;
+
+
+            // AUMENTAR CANTIDAD
+
+            const mas = document.createElement("button");
+            mas.textContent = "+";
+            mas.setAttribute(
+                "aria-label",
+                "Aumentar cantidad"
+            );
+
+            mas.addEventListener("click", () => {
+                cambiarCantidad(item.idProducto, 1);
+            });
+
+
+            // ELIMINAR PRODUCTO
+
+            const eliminar = document.createElement("button");
+            eliminar.className = "eliminar-item";
+            eliminar.textContent = "Eliminar";
+
+            eliminar.addEventListener("click", () => {
+                eliminarDelCarrito(item.idProducto);
+            });
+
+
+            // ORGANIZAR CONTROLES
+
+            controles.append(menos, cantidad, mas);
+
+            informacion.append(
+                controles,
+                eliminar
+            );
+
+            fila.appendChild(informacion);
+            contenidoCarrito.appendChild(fila);
+        });
+    }
+
+
+    // CAMBIAR CANTIDAD
+
+    function cambiarCantidad(idProducto, cambio) {
+        const item = carrito.find(elemento =>
+            Number(elemento.idProducto) ===
+            Number(idProducto)
+        );
+
+        if (!item) return;
+
+        const nuevaCantidad =
+            Number(item.cantidad) + cambio;
+
+        if (nuevaCantidad <= 0) {
+            eliminarDelCarrito(idProducto);
+            return;
+        }
+
+        if (nuevaCantidad > Number(item.stock)) {
+            mostrarNotificacion(
+                "No hay más unidades disponibles."
+            );
+            return;
+        }
+
+        item.cantidad = nuevaCantidad;
+
+        guardarCarrito();
+        actualizarCarrito();
+    }
+
+
+    // ELIMINAR PRODUCTO
+
+    function eliminarDelCarrito(idProducto) {
+        carrito = carrito.filter(item =>
+            Number(item.idProducto) !==
+            Number(idProducto)
+        );
+
+        guardarCarrito();
+        actualizarCarrito();
+
+        mostrarNotificacion("Producto eliminado.");
+    }
+
+
+    // ABRIR CARRITO
+
+    function abrirPanelCarrito() {
+        panelCarrito.classList.add("activo");
+        fondoCarrito.classList.add("activo");
+    }
+
+
+    // CERRAR CARRITO
+
+    function cerrarPanelCarrito() {
+        panelCarrito.classList.remove("activo");
+        fondoCarrito.classList.remove("activo");
+    }
+
+
+    document.getElementById("abrirCarrito")
+        .addEventListener("click", abrirPanelCarrito);
+
+    document.getElementById("cerrarCarrito")
+        .addEventListener("click", cerrarPanelCarrito);
+
+    fondoCarrito.addEventListener(
+        "click",
+        cerrarPanelCarrito
+    );
+
+
+    // CONTINUAR COMPRA
+
+    document.getElementById("continuarCompra")
+        .addEventListener("click", function() {
+            if (carrito.length === 0) {
+                mostrarNotificacion(
+                    "Agrega productos antes de continuar."
+                );
+                return;
+            }
+
+            window.location.href = "/checkout.html";
+        });
+
+
+    // INICIAR CATÁLOGO
+
+    actualizarCarrito();
+    cargarCategorias();
+    cargarProductos();
+
+</script>
+
+</body>
+</html>

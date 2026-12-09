@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Servlet - Ecoesfera CRM</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #071410;
+            color: #f2fff8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            background: #10251c;
+            padding: 35px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            box-sizing: border-box;
+            border-radius: 7px;
+            border: none;
+        }
+
+        button {
+            background: #20d49a;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <h2>Ecoesfera CRM</h2>
+        <p>Prueba de formularios HTML y Servlets</p>
+
+        <form action="/prueba-servlet" method="POST">
+            <input
+                type="text"
+                name="nombre"
+                placeholder="Ingrese su nombre"
+                required
+            >
+
+            <button type="submit">Enviar información</button>
+        </form>
+
+        <p>
+            <a href="/prueba-servlet" style="color:#72f0bd">
+                Probar método GET
+            </a>
+        </p>
+    </div>
+</body>
+</html>

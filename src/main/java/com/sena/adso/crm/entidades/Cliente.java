@@ -3,6 +3,7 @@ package com.sena.adso.crm.entidades;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.time.LocalDateTime;
 
@@ -37,8 +38,16 @@ public class Cliente {
     @Column(name = "estado", nullable = false)
     private Boolean estado;
 
+    @Column(name = "bloqueado_por_admin", nullable = false)
+    private Boolean bloqueadoPorAdmin = false;
+
     @Column(name = "telefono", length = 20)
     private String telefono;
+
+    // Contraseña cifrada para el inicio de sesión
+    @JsonIgnore
+@   Column(name = "password_hash", length = 100)
+    private String passwordHash;
 
     public Cliente() {
     }
@@ -107,11 +116,27 @@ public class Cliente {
         this.estado = estado;
     }
 
+    public Boolean getBloqueadoPorAdmin() {
+        return bloqueadoPorAdmin;
+    }
+
+    public void setBloqueadoPorAdmin(Boolean bloqueadoPorAdmin) {
+        this.bloqueadoPorAdmin = bloqueadoPorAdmin;
+    }
+
     public String getTelefono() {
         return telefono;
     }
 
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 }

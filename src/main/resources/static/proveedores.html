@@ -1,81 +1,130 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+
     <title>Proveedores | Ecoesfera CRM</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 
     <style>
+        /* CONTENIDO PRINCIPAL */
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
         .encabezado-modulo {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .encabezado-modulo h1 {
-            color: var(--azul);
+            color: var(--verde-claro, #72f0bd);
             margin-bottom: 8px;
+            font-size: 28px;
         }
 
-        .tarjeta {
-            background: var(--blanco);
+        .encabezado-modulo p,
+        .seccion > p {
+            color: var(--texto, #a9c3b5);
+        }
+
+        /* PANEL PRINCIPAL */
+        .panel {
+            background: var(--panel, #10251b);
+            border: 1px solid var(--borde, #244536);
+            border-radius: 14px;
             padding: 25px;
-            border-radius: 12px;
-            border: 1px solid var(--borde);
-            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
         }
 
-        .tarjeta h2 {
-            color: var(--azul);
-            margin-bottom: 20px;
+        .seccion h2 {
+            color: var(--verde-claro, #72f0bd);
+            margin-bottom: 18px;
+            font-size: 19px;
         }
 
+        .seccion + .seccion {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--borde, #244536);
+        }
+
+        /* FORMULARIO */
         .formulario {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
+            gap: 20px;
             margin-top: 20px;
         }
 
         .campo {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
         }
 
         .campo.completo {
             grid-column: 1 / -1;
         }
 
-        .campo input {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid var(--borde);
-            border-radius: 6px;
-            box-sizing: border-box;
-            font: inherit;
+        .campo label {
+            color: var(--blanco, #f2fff8);
+            font-weight: 600;
+            font-size: 14px;
         }
 
+        .campo input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #091b13;
+            color: var(--blanco, #f2fff8);
+            border: 1px solid var(--borde, #244536);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .campo input:focus {
+            border-color: var(--verde, #20d49a);
+            box-shadow: 0 0 0 3px rgba(32, 212, 154, 0.12);
+        }
+
+        .campo input::placeholder {
+            color: #71877a;
+        }
+
+        /* BOTONES */
         .botones {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 18px;
+            margin-top: 22px;
         }
 
         .botones button {
-            background: var(--azul);
-            color: white;
+            background: linear-gradient(135deg, var(--verde, #20d49a), #159c70);
+            color: #04150e;
             border: none;
-            padding: 11px 16px;
-            border-radius: 6px;
+            padding: 11px 20px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .botones button:hover {
-            background: #12395f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(32, 212, 154, 0.18);
         }
 
         .botones button:disabled {
@@ -83,68 +132,138 @@
             cursor: wait;
         }
 
-        .btn-editar {
-            background: var(--azul);
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-right: 5px;
-            margin-bottom: 5px;
+        .botones #btnCancelar {
+            background: #35483e;
+            color: var(--blanco, #f2fff8);
+            border: 1px solid #4a6253;
         }
 
-        .btn-eliminar {
-            background: #c62828;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-bottom: 5px;
-        }
-
+        /* TABLA */
         .tabla-contenedor {
+            width: 100%;
             overflow-x: auto;
+            border-radius: 9px;
+            margin-top: 18px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             min-width: 750px;
+            color: var(--blanco, #f2fff8);
         }
 
-        th, td {
-            padding: 13px;
+        th,
+        td {
+            padding: 14px;
             text-align: left;
-            border-bottom: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde, #244536);
+            font-size: 14px;
         }
 
         th {
-            background: var(--azul);
-            color: white;
+            background: #174a35;
+            color: #b5f34d;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
+        tbody tr {
+            background: #10251b;
+            transition: background 0.2s;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #0c1f16;
+        }
+
+        tbody tr:hover {
+            background: #183629;
+        }
+
+        td {
+            color: var(--blanco, #f2fff8);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BOTONES DE ACCIONES */
+        .btn-editar,
+        .btn-eliminar {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .btn-editar {
+            background: #176b50;
+            color: #ffffff;
+        }
+
+        .btn-eliminar {
+            background: #8f3038;
+            color: #ffffff;
+        }
+
+        .btn-editar:hover,
+        .btn-eliminar:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* MENSAJES */
         .mensaje {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 7px;
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
             display: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid var(--borde, #244536);
         }
 
+        /* PIE DE PÁGINA */
         .pie {
             margin-top: 25px;
+            padding: 18px 0;
             text-align: center;
-            color: #666;
+            color: var(--texto, #a9c3b5);
+            font-size: 13px;
+            border-top: 1px solid var(--borde, #244536);
         }
 
+        /* RESPONSIVE */
         @media (max-width: 600px) {
             .contenido {
                 padding: 15px;
             }
 
+            .encabezado-modulo h1 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
             .campo.completo {
                 grid-column: auto;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+
+            .botones button {
+                width: 100%;
             }
         }
     </style>
@@ -155,7 +274,6 @@
 <div class="contenedor">
 
     <!-- MENÚ LATERAL -->
-
     <aside class="menu-lateral">
 
         <div class="logo">🌿Ecoesfera</div>
@@ -169,7 +287,8 @@
         <h3>Gestión comercial</h3>
         <a href="/clientes.html">👥 Clientes</a><br>
         <a href="/proveedores.html" class="activo">🏢 Proveedores</a><br>
-        <a href="/ventas.html">💰 Ventas</a><br>
+        <a href="/ventas.html">💰 Ventas</a>
+        <a href="/ofertas.html">🏷️ Ofertas</a>
 
         <h3>Sistema</h3>
         <a href="/usuarios.html">👤 Usuarios</a><br>
@@ -177,18 +296,17 @@
     </aside>
 
     <!-- CONTENIDO PRINCIPAL -->
-
     <main class="contenido">
 
-        <header class="encabezado">
+        <header class="encabezado-modulo">
             <h1>Gestión de proveedores</h1>
             <p>Registro y administración de proveedores de productos naturales.</p>
         </header>
 
-        <!-- FORMULARIO -->
-
+        <!-- PANEL PRINCIPAL -->
         <section class="panel">
 
+            <!-- FORMULARIO -->
             <section class="seccion">
 
                 <h2 id="tituloFormulario">Registrar proveedor</h2>
@@ -210,30 +328,22 @@
 
                         <div class="campo">
                             <label for="contacto">Persona de contacto</label>
-                            <input
-                                type="text"
-                                id="contacto">
+                            <input type="text" id="contacto">
                         </div>
 
                         <div class="campo">
                             <label for="telefono">Teléfono</label>
-                            <input
-                                type="text"
-                                id="telefono">
+                            <input type="text" id="telefono">
                         </div>
 
                         <div class="campo">
                             <label for="correo">Correo electrónico</label>
-                            <input
-                                type="email"
-                                id="correo">
+                            <input type="email" id="correo">
                         </div>
 
                         <div class="campo completo">
                             <label for="direccion">Dirección</label>
-                            <input
-                                type="text"
-                                id="direccion">
+                            <input type="text" id="direccion">
                         </div>
 
                     </div>
@@ -260,8 +370,7 @@
             </section>
 
             <!-- LISTADO -->
-
-            <section class="seccion" style="margin-top: 25px;">
+            <section class="seccion">
 
                 <h2>Listado de proveedores</h2>
 
@@ -306,7 +415,6 @@
 </div>
 
 <!-- JAVASCRIPT -->
-
 <script>
 
     const API = "/api/proveedores";
@@ -328,8 +436,16 @@
     function mostrarMensaje(texto, tipo) {
         mensaje.textContent = texto;
         mensaje.style.display = "block";
-        mensaje.style.color = tipo === "exito" ? "green" : "red";
-        mensaje.style.background = tipo === "exito" ? "#e5f5e8" : "#ffeded";
+
+        if (tipo === "exito") {
+            mensaje.style.color = "#72f0bd";
+            mensaje.style.background = "rgba(32, 212, 154, 0.10)";
+            mensaje.style.borderColor = "rgba(32, 212, 154, 0.35)";
+        } else {
+            mensaje.style.color = "#ff9b9b";
+            mensaje.style.background = "rgba(198, 40, 40, 0.12)";
+            mensaje.style.borderColor = "rgba(255, 100, 100, 0.35)";
+        }
     }
 
     async function cargarProveedores() {
@@ -474,9 +590,7 @@
         } finally {
 
             btnGuardar.disabled = false;
-            btnGuardar.textContent = id
-                ? "Guardar proveedor"
-                : "Guardar proveedor";
+            btnGuardar.textContent = "Guardar proveedor";
 
         }
 

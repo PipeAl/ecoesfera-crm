@@ -39,6 +39,19 @@ public class ClienteControlador {
 
         return ResponseEntity.ok(cliente);
     }
+    // Buscar cliente activo por documento
+    @GetMapping("/documento/{documento}")
+    public ResponseEntity<Cliente> buscarPorDocumento(
+        @PathVariable String documento) {
+
+        Cliente cliente = clienteServicio.buscarPorDocumento(documento);
+
+        if (cliente == null) {
+            return ResponseEntity.notFound().build();
+    }
+
+        return ResponseEntity.ok(cliente);
+    }
 
     // Registrar cliente
     @PostMapping

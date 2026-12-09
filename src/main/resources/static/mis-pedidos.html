@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071410">
+
+    <title>Ecoesfera | Mis pedidos</title>
+
+    <link rel="stylesheet" href="/css/mis-pedidos.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <div class="marca">
+            <img src="/img/icono.jpeg" alt="Logo Ecoesfera">
+            <div>
+                <h1>Ecoesfera</h1>
+                <span>TIENDA NATURAL</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/tienda.html">Volver a la tienda</a>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor-principal">
+
+        <section class="presentacion">
+            <span class="etiqueta">MI CUENTA</span>
+
+            <h2>Mis pedidos</h2>
+
+            <p>
+                Aquí podrás consultar tu historial de compras y revisa los productos
+                que has adquirido en Ecoesfera.
+            </p>
+        </section>
+
+        <!-- FORMULARIO DE CONSULTA -->
+        <section class="panel-consulta">
+
+            <div class="icono-consulta">
+                <span>⌕</span>
+            </div>
+
+            <h3>Consulta tus compras</h3>
+
+            <p>
+                Ingresa los datos utilizados al realizar tus compras.
+            </p>
+
+            <form id="formularioHistorial">
+
+                <div class="campo">
+                    <label for="documento">Número de documento</label>
+                    <input
+                        type="text"
+                        id="documento"
+                        name="documento"
+                        placeholder="Ingresa tu documento"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="Ingresa tu correo electrónico"
+                        required>
+                </div>
+
+                <button type="submit" id="btnConsultar">
+                    Consultar historial
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div id="notificacion" class="notificacion"></div>
+
+        </section>
+
+        <!-- RESULTADOS -->
+        <section class="seccion-resultados">
+
+            <div class="titulo-resultados">
+                <div>
+                    <span class="etiqueta">ACTIVIDAD</span>
+                    <h3>Historial de compras</h3>
+                </div>
+            </div>
+
+            <div id="contenedorHistorial">
+
+                <div class="mensaje-inicial">
+                    <span>◈</span>
+                    <p>
+                        Aquí aparecerán tus compras cuando consultes
+                        tu historial.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <p>© 2026 Ecoesfera | Gestión de productos naturales</p>
+    </footer>
+
+    <script src="/js/mis-pedidos.js"></script>
+
+</body>
+</html>
